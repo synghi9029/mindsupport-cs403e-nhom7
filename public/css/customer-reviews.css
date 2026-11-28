@@ -1,0 +1,69 @@
+/**
+ * customer-reviews.css - Đánh giá chuyên gia & bộ chọn sao
+ */
+
+.star-rating-group {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  line-height: 1;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-btn:hover,
+.star-btn.active {
+  color: #f59e0b;
+  transform: scale(1.15);
+}
+
+.star-btn:focus-visible {
+  outline: 2px solid var(--primary-500);
+  border-radius: 4px;
+}
+
+.appt-review-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--bg-main);
+  border-radius: var(--radius-md);
+  border-left: 3px solid #f59e0b;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.appt-review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.appt-review-stars {
+  color: #f59e0b;
+  font-size: 0.95rem;
+}
+
+.appt-review-comment {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.appt-review-actions {
+  display: flex;
+  gap: 8px;
+}

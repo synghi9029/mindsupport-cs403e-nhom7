@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cấu hình tham số hệ thống SHARE dành cho Quản trị viên.">
+    <title>Cài đặt Hệ thống - SHARE</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/admin-base.css">
+    <link rel="stylesheet" href="/css/admin-tables.css">
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+</head>
+<body>
+
+    <div data-component="top-bar"></div>
+    <div data-component="header"></div>
+
+    <main class="admin-page-section" id="adminPageContainer">
+        <div class="admin-container" style="max-width: 800px;">
+            <header class="admin-page-header">
+                <h1 class="admin-page-title">Cài đặt Hệ thống</h1>
+                <p class="admin-page-subtitle">Quản trị các tham số vận hành, tỷ lệ chiết khấu sàn và thông tin liên hệ chính thức</p>
+            </header>
+
+            <nav class="admin-subnav" aria-label="Thanh điều hướng Quản trị">
+                <a href="/admin/dashboard.html" class="admin-subnav-link"><i class="fa-solid fa-chart-pie"></i> Tổng quan</a>
+                <a href="/admin/users.html" class="admin-subnav-link"><i class="fa-solid fa-users"></i> Người dùng</a>
+                <a href="/admin/experts.html" class="admin-subnav-link"><i class="fa-solid fa-user-doctor"></i> Duyệt chuyên gia</a>
+                <a href="/admin/posts.html" class="admin-subnav-link"><i class="fa-solid fa-newspaper"></i> Duyệt bài đăng</a>
+                <a href="/admin/messages.html" class="admin-subnav-link"><i class="fa-solid fa-envelope"></i> Tin liên hệ</a>
+                <a href="/admin/settings.html" class="admin-subnav-link active"><i class="fa-solid fa-gear"></i> Cài đặt</a>
+                <a href="/admin/logs.html" class="admin-subnav-link"><i class="fa-solid fa-clock-rotate-left"></i> Nhật ký</a>
+            </nav>
+
+            <div id="statusAlertBox" class="alert" hidden></div>
+
+            <!-- Invariance Warning Banner -->
+            <div class="admin-warning-banner">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px;"></i>
+                <div>
+                    <strong>Lưu ý quan trọng:</strong>
+                    Mọi thay đổi về phần trăm phí nền tảng chỉ áp dụng cho các giao dịch mới phát sinh, hoàn toàn không làm thay đổi các khoản thanh toán đã hoàn tất trước đó trong lịch sử.
+                </div>
+            </div>
+
+            <!-- Settings Form Card -->
+            <div class="admin-table-container" style="padding: 24px;">
+                <form id="settingsForm">
+                    <div class="admin-form-group">
+                        <label for="platformFeeInput" class="admin-form-label">Phần trăm phí nền tảng (%)</label>
+                        <input type="number" id="platformFeeInput" class="admin-input" min="0" max="50" step="0.5" style="width: 100%; max-width: 200px;" required>
+                        <p class="admin-form-help">Mức phí sàn trích từ mỗi ca tham vấn (giá trị từ 0% đến 50%). Chỉ áp dụng cho giao dịch mới.</p>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="contactEmailInput" class="admin-form-label">Email liên hệ tiếp nhận</label>
+                        <input type="email" id="contactEmailInput" class="admin-input" style="width: 100%;" required>
+                        <p class="admin-form-help">Hộp thư chính thức nhận phản hồi từ biểu mẫu liên hệ.</p>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="siteNameInput" class="admin-form-label">Tên trang web</label>
+                        <input type="text" id="siteNameInput" class="admin-input" maxlength="255" style="width: 100%;" required>
+                        <p class="admin-form-help">Tên thương hiệu hiển thị trên thanh tiêu đề và văn bản đại diện.</p>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="siteDescInput" class="admin-form-label">Mô tả nền tảng</label>
+                        <textarea id="siteDescInput" class="admin-form-textarea" maxlength="500" rows="3"></textarea>
+                        <p class="admin-form-help">Mô tả tóm lược về sứ mệnh và dịch vụ của SHARE (tối đa 500 ký tự).</p>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                        <button type="submit" id="saveSettingsBtn" class="admin-btn admin-btn-primary" style="padding: 10px 24px; font-size: 14px;">
+                            <i class="fa-solid fa-floppy-disk"></i> Lưu cấu hình
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div data-component="footer"></div>
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <script type="module" src="/js/admin/settings-page.js"></script>
+</body>
+</html>

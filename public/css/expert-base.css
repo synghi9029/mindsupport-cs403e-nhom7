@@ -1,0 +1,134 @@
+/**
+ * expert-base.css - Bố cục và thành phần dùng chung cho Khu vực Chuyên gia
+ * Hỗ trợ Dark Mode và thiết kế đáp ứng
+ */
+
+.expert-page-section {
+  padding: 40px 0 80px;
+  min-height: calc(100vh - var(--header-height) - 100px);
+  background: radial-gradient(circle at top left, var(--primary-50) 0%, transparent 60%);
+}
+
+body.dark-mode .expert-page-section {
+  background: radial-gradient(circle at top left, rgba(20, 184, 166, 0.08) 0%, transparent 60%);
+}
+
+.expert-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.expert-page-header {
+  margin-bottom: 28px;
+}
+
+.expert-page-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.expert-page-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Thẻ báo sai quyền truy cập */
+.expert-access-denied-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 60px 24px;
+  text-align: center;
+  max-width: 520px;
+  margin: 40px auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.expert-denied-icon {
+  font-size: 3.5rem;
+  color: #ef4444;
+  margin-bottom: 16px;
+}
+
+.expert-denied-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.expert-denied-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* Empty State */
+.expert-empty-box {
+  text-align: center;
+  padding: 50px 20px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.expert-empty-icon {
+  font-size: 2.8rem;
+  color: var(--primary-400);
+  margin-bottom: 14px;
+}
+
+.expert-empty-text {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* Inline Confirm Modal */
+.custom-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.custom-modal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  max-width: 440px;
+  width: 100%;
+  padding: 24px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.custom-modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.custom-modal-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.custom-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}

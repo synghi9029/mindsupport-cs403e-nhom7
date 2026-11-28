@@ -1,0 +1,540 @@
+/**
+ * customer-booking.css - Giao diện đặt lịch tham vấn (/booking.html)
+ */
+
+.booking-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: 36px 32px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 640px) {
+  .booking-card {
+    padding: 24px 18px;
+  }
+}
+
+.form-step {
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.form-step:last-of-type {
+  border-bottom: none;
+  margin-bottom: 20px;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--primary-600);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+/* Khung chọn khung giờ (Slots: 2 tầng Ngày + Giờ) */
+.slots-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.slot-picker-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-week-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+}
+
+.slot-week-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.slot-week-nav-btn:hover:not(:disabled) {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+  color: var(--primary-800);
+}
+
+body.dark-mode .slot-week-nav-btn:hover:not(:disabled) {
+  border-color: var(--primary-500);
+  background: rgba(20, 184, 166, 0.16);
+  color: var(--primary-200);
+}
+
+.slot-week-nav-btn:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+.slot-week-nav-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.slot-week-range {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.slot-week-range-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.slot-week-range-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.slot-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.slot-date-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  text-align: center;
+  min-width: 0;
+}
+
+.slot-date-pill:hover:not(:disabled) {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+}
+
+body.dark-mode .slot-date-pill:hover:not(:disabled) {
+  border-color: var(--primary-500);
+  background: var(--bg-card-subtle);
+}
+
+.slot-date-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--bg-card-subtle);
+  border-style: dashed;
+}
+
+.slot-date-pill:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+.slot-date-pill.active,
+.slot-date-pill.active:hover:not(:disabled) {
+  border-color: var(--primary-700);
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--primary-800);
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.14);
+}
+
+body.dark-mode .slot-date-pill.active,
+body.dark-mode .slot-date-pill.active:hover:not(:disabled) {
+  border-color: var(--primary-400);
+  background: rgba(20, 184, 166, 0.18);
+  color: var(--primary-200);
+}
+
+.slot-date-pill.has-selected::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary-600);
+}
+
+body.dark-mode .slot-date-pill.has-selected::after {
+  background: var(--primary-400);
+}
+
+.slot-date-weekday {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.slot-date-pill.active .slot-date-weekday {
+  color: var(--primary-700);
+}
+
+body.dark-mode .slot-date-pill.active .slot-date-weekday {
+  color: var(--primary-200);
+}
+
+.slot-date-day {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.slot-date-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary-700);
+  line-height: 1.2;
+}
+
+body.dark-mode .slot-date-count {
+  color: var(--primary-300);
+}
+
+.slot-date-pill:disabled .slot-date-count {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+@media (max-width: 520px) {
+  .slot-week-nav-btn span {
+    display: none;
+  }
+  .slot-date-grid {
+    gap: 4px;
+  }
+  .slot-date-pill {
+    padding: 8px 2px;
+  }
+  .slot-date-day {
+    font-size: 0.76rem;
+  }
+  .slot-date-count {
+    font-size: 0.64rem;
+  }
+}
+
+.slot-times-panel {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.slot-day-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary-700);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-day-title-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slot-day-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--primary-700);
+}
+
+body.dark-mode .slot-day-title {
+  color: var(--primary-200);
+}
+
+body.dark-mode .slot-day-badge {
+  background: rgba(20, 184, 166, 0.2);
+  color: var(--primary-200);
+}
+
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.slot-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 0 1 196px;
+  min-width: 170px;
+  padding: 11px 32px 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .slot-pill {
+    flex: 1 1 calc(50% - 5px);
+    min-width: 140px;
+  }
+}
+
+@media (max-width: 399px) {
+  .slot-pill {
+    flex: 1 1 100%;
+  }
+}
+
+.slot-pill:hover:not(:disabled) {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+  color: var(--primary-800);
+}
+
+body.dark-mode .slot-pill:hover:not(:disabled) {
+  border-color: var(--primary-500);
+  background: var(--bg-card);
+  color: var(--primary-200);
+}
+
+.slot-pill:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+.slot-pill.selected,
+.slot-pill.selected:hover:not(:disabled) {
+  border-color: var(--primary-700);
+  background: var(--primary-700);
+  color: var(--text-inverted);
+  box-shadow: var(--shadow-md);
+}
+
+body.dark-mode .slot-pill.selected,
+body.dark-mode .slot-pill.selected:hover:not(:disabled) {
+  border-color: var(--primary-500);
+  background: var(--primary-700);
+  color: var(--text-inverted);
+}
+
+.slot-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--bg-card-subtle);
+}
+
+.slot-pill-period {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.slot-pill.selected .slot-pill-period {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.slot-pill-time {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.slot-pill-duration {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.slot-pill-check {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.slot-pill.selected .slot-pill-check {
+  opacity: 1;
+}
+
+.slot-selected-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.slot-selected-summary.has-selection {
+  border-color: var(--primary-600);
+  background: rgba(13, 148, 136, 0.08);
+  color: var(--primary-800);
+  font-weight: 600;
+}
+
+body.dark-mode .slot-selected-summary.has-selection {
+  border-color: var(--primary-500);
+  background: rgba(20, 184, 166, 0.16);
+  color: var(--primary-200);
+}
+
+.slot-selected-summary i {
+  font-size: 1rem;
+  flex-shrink: 0;
+  color: var(--primary-600);
+}
+
+body.dark-mode .slot-selected-summary i {
+  color: var(--primary-400);
+}
+
+/* Service Type Radio Cards */
+.service-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 500px) {
+  .service-type-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.service-type-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.service-type-card:hover {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+}
+
+body.dark-mode .service-type-card:hover {
+  border-color: var(--primary-500);
+  background: var(--bg-card-subtle);
+}
+
+.service-type-card:focus-within {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+  border-color: var(--primary-500);
+}
+
+.service-type-card.selected {
+  border-color: var(--primary-600);
+  background: rgba(13, 148, 136, 0.08);
+}
+
+body.dark-mode .service-type-card.selected {
+  background: rgba(20, 184, 166, 0.15);
+}
+
+.service-type-card i {
+  font-size: 1.25rem;
+  color: var(--primary-600);
+}

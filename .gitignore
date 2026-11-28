@@ -1,0 +1,22 @@
+node_modules/
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Hệ điều hành & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.bak
+*.tmp
+*~
+
+# Ảnh người dùng tải lên cục bộ (chỉ giữ thư mục rỗng)
+public/images/uploads/*
+!public/images/uploads/.gitkeep
+
+# Thư mục nháp / scratch
+scratch/

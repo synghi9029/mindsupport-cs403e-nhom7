@@ -1,0 +1,353 @@
+/**
+ * CSS dành riêng cho các trang Xác thực (Đăng nhập, Đăng ký) và Khối tài khoản Header
+ * Không can thiệp vào style.css, hỗ trợ đầy đủ Chế độ tối (Dark Mode) và Responsive
+ */
+
+/* ==========================================================================
+   Auth Page Layout & Card
+   ========================================================================== */
+.auth-page-section {
+  padding: 60px 0 80px;
+  min-height: calc(100vh - var(--header-height) - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, var(--primary-50) 0%, transparent 60%);
+}
+
+body.dark-mode .auth-page-section {
+  background: radial-gradient(circle at top left, rgba(20, 184, 166, 0.08) 0%, transparent 60%);
+}
+
+.auth-card {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: 40px 36px;
+  transition: all var(--transition-normal);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--primary-100);
+  color: var(--primary-800);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+body.dark-mode .auth-badge {
+  background: rgba(20, 184, 166, 0.15);
+  color: var(--primary-200);
+}
+
+.auth-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.auth-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Role Selector (Khách hàng vs Chuyên gia)
+   ========================================================================== */
+.role-selector-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+  background: var(--navy-50);
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+body.dark-mode .role-selector-wrap {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.role-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.role-btn:not(.active):hover {
+  color: var(--text-main);
+  background: rgba(13, 148, 136, 0.08);
+}
+
+body.dark-mode .role-btn:not(.active):hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.role-btn.active {
+  background: var(--bg-card);
+  color: var(--primary-700);
+  box-shadow: var(--shadow-sm);
+}
+
+body.dark-mode .role-btn.active {
+  color: var(--primary-200);
+  background: var(--navy-800);
+}
+
+/* ==========================================================================
+   Form Controls & Alerts
+   ========================================================================== */
+.auth-form .form-group {
+  margin-bottom: 18px;
+}
+
+.auth-form .form-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.auth-form .form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.auth-form .form-control:focus {
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.auth-form .form-control:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Khối thông tin chuyên môn khi đăng ký Chuyên gia */
+.expert-register-fields {
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+}
+
+.expert-register-fields[hidden] {
+  display: none;
+}
+
+.expert-register-fields .form-group:last-child {
+  margin-bottom: 0;
+}
+
+.expert-register-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(13, 148, 136, 0.08);
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  color: var(--primary-800);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+body.dark-mode .expert-register-note {
+  background: rgba(20, 184, 166, 0.14);
+  border-color: rgba(20, 184, 166, 0.28);
+  color: var(--primary-200);
+}
+
+.expert-register-note i {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--primary-700);
+}
+
+body.dark-mode .expert-register-note i {
+  color: var(--primary-300);
+}
+
+.expert-register-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .expert-register-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.auth-form textarea.form-control {
+  resize: vertical;
+  min-height: 70px;
+  line-height: 1.45;
+}
+
+/* Banner thông báo: dùng component dùng chung /css/alert.css (class "alert") */
+
+.auth-submit-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  font-size: 0.95rem;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.auth-footer a {
+  color: var(--primary-700);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+body.dark-mode .auth-footer a {
+  color: var(--primary-300);
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Forgot Password Link & Support Modal
+   ========================================================================== */
+.auth-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -8px 0 14px;
+}
+
+.auth-forgot-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-700);
+  text-decoration: none;
+}
+
+.auth-forgot-link:hover {
+  text-decoration: underline;
+}
+
+body.dark-mode .auth-forgot-link {
+  color: var(--primary-500);
+}
+
+.auth-modal-card {
+  max-width: 460px;
+  padding: 30px 28px;
+}
+
+.auth-modal-header {
+  margin-bottom: 14px;
+  padding-right: 36px;
+}
+
+.auth-modal-title {
+  font-size: 1.35rem;
+}
+
+.auth-modal-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.auth-modal-desc strong {
+  color: var(--text-main);
+}
+
+.auth-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.otp-input {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+.forgot-resend-row {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.forgot-resend-btn {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.forgot-resend-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .auth-page-section {
+    padding: 32px 0 48px;
+  }
+  .auth-card {
+    padding: 24px 18px;
+  }
+  .auth-modal-card {
+    padding: 22px 18px;
+  }
+  .role-btn {
+    padding: 10px 8px;
+    font-size: 0.84rem;
+  }
+}
+

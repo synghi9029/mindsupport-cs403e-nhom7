@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Tài Khoản | Trung tâm Tham vấn - Trị liệu tâm lý SHARE</title>
+    <meta name="description" content="Đăng ký tài khoản khách hàng hoặc chuyên gia tham vấn tại Trung tâm tư vấn - Trị liệu tâm lý SHARE.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="/images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Style System & Auth Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/alert.css">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- STICKY NAVIGATION HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN REGISTER SECTION -->
+    <main class="auth-page-section">
+        <div class="container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <span class="auth-badge"><i class="fa-solid fa-user-plus"></i> Thành viên mới</span>
+                    <h1 class="auth-title">Đăng Ký</h1>
+                    <p class="auth-subtitle">Tạo tài khoản để kết nối chuyên gia và nhận hỗ trợ tâm lý chuyên sâu.</p>
+                </div>
+
+                <!-- Role Selector -->
+                <div class="role-selector-wrap">
+                    <button type="button" class="role-btn active" id="roleCustomerBtn" aria-pressed="true">
+                        <i class="fa-solid fa-user"></i> Khách hàng
+                    </button>
+                    <button type="button" class="role-btn" id="roleExpertBtn" aria-pressed="false">
+                        <i class="fa-solid fa-user-doctor"></i> Chuyên gia
+                    </button>
+                </div>
+
+                <!-- Alert Messages -->
+                <div class="alert" id="authErrorAlert" hidden></div>
+                <div class="alert" id="authSuccessAlert" hidden></div>
+
+                <!-- Register Form -->
+                <form class="auth-form" id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="regFullName" class="form-label">Họ và tên *</label>
+                        <input type="text" id="regFullName" class="form-control" placeholder="Nguyễn Văn An" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail" class="form-label">Địa chỉ Email *</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="name@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPhone" class="form-label">Số điện thoại (tùy chọn)</label>
+                        <input type="tel" id="regPhone" class="form-control" placeholder="0912 345 678" autocomplete="tel">
+                    </div>
+
+                    <!-- Khối thông tin chuyên môn (chỉ hiển thị khi chọn vai trò Chuyên gia) -->
+                    <div class="expert-register-fields" id="expertRegisterFields" hidden>
+                        <div class="expert-register-note">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            <span>Hồ sơ chuyên gia sẽ được Ban quản trị SHARE thẩm định trước khi hiển thị công khai. Bạn có thể bổ sung thêm biểu phí và tiểu sử sau khi đăng nhập.</span>
+                        </div>
+
+                        <div class="expert-register-row">
+                            <div class="form-group">
+                                <label for="regSpecialty" class="form-label">Chuyên ngành / Lĩnh vực *</label>
+                                <input type="text" id="regSpecialty" class="form-control" maxlength="255" placeholder="VD: Tâm lý lâm sàng, Hôn nhân – Gia đình...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regExpYears" class="form-label">Số năm kinh nghiệm *</label>
+                                <input type="number" id="regExpYears" class="form-control" min="0" max="80" step="1" placeholder="VD: 5">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regQualifications" class="form-label">Bằng cấp &amp; Chứng chỉ hành nghề *</label>
+                            <textarea id="regQualifications" class="form-control" rows="2" maxlength="2000" placeholder="VD: Thạc sĩ Tâm lý học ĐH KHXH&amp;NV, Chứng chỉ Tham vấn Trị liệu..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword" class="form-label">Mật khẩu (6 - 72 ký tự) *</label>
+                        <div class="password-field-wrap">
+                            <input type="password" id="regPassword" class="form-control" placeholder="Nhập mật khẩu" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regConfirmPassword" class="form-label">Nhập lại mật khẩu *</label>
+                        <div class="password-field-wrap">
+                            <input type="password" id="regConfirmPassword" class="form-control" placeholder="Xác nhận lại mật khẩu" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-submit-btn" id="registerSubmitBtn">
+                        <i class="fa-solid fa-user-check"></i> Đăng ký tài khoản
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <span>Đã có tài khoản?</span>
+                    <a href="/login.html">Đăng nhập ngay</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & MODALS Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Script -->
+    <script type="module" src="/js/register-page.js"></script>
+</body>
+</html>

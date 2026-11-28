@@ -1,0 +1,37 @@
+{
+  "name": "tamly",
+  "version": "1.0.0",
+  "description": "Nền tảng tư vấn và hỗ trợ tâm lý trực tuyến SHARE",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "db:setup": "node scripts/setup-db.js",
+    "test:auth": "node scripts/test-auth.js",
+    "test:public": "node scripts/test-public.js",
+    "test:pages": "node scripts/test-pages.js",
+    "test:customer": "node scripts/test-customer.js",
+    "test:reviews": "node scripts/test-reviews.js",
+    "test:profile": "node scripts/test-profile.js",
+    "test:contact": "node scripts/test-contact.js",
+    "test:expert": "node scripts/test-expert.js",
+    "test:admin": "node scripts/test-admin.js",
+    "test:posts": "node scripts/test-posts.js",
+    "test": "node scripts/run-all-tests.js",
+    "test:all": "node scripts/run-all-tests.js",
+    "check:imports": "node scripts/check-imports.js",
+    "audit:innerhtml": "node scripts/audit-innerhtml.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

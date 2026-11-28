@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Báo cáo thu nhập và đối soát tài chính dành cho chuyên gia SHARE.">
+    <title>Thu nhập & Tài chính - Chuyên gia SHARE</title>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Style System & Expert Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/expert-base.css">
+    <link rel="stylesheet" href="/css/expert-income.css">
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="expert-page-section" id="expertPageContainer">
+        <div class="expert-container">
+            <header class="expert-page-header">
+                <h1 class="expert-page-title">Thu nhập & Đối soát Tài chính</h1>
+                <p class="expert-page-subtitle">Theo dõi thu nhập thực nhận, các khoản chờ quyết toán và lịch sử giao dịch tham vấn</p>
+            </header>
+
+            <nav class="workspace-subnav" aria-label="Điều hướng khu vực Chuyên gia">
+                <a href="/expert/appointments.html" class="workspace-subnav-link"><i class="fa-solid fa-calendar-check"></i> Lịch hẹn</a>
+                <a href="/expert/posts.html" class="workspace-subnav-link"><i class="fa-solid fa-pen-nib"></i> Bài viết của tôi</a>
+                <a href="/expert/availability.html" class="workspace-subnav-link"><i class="fa-solid fa-clock"></i> Lịch rảnh</a>
+                <a href="/expert/income.html" class="workspace-subnav-link active" aria-current="page"><i class="fa-solid fa-wallet"></i> Thu nhập</a>
+                <a href="/expert/stats.html" class="workspace-subnav-link"><i class="fa-solid fa-chart-pie"></i> Thống kê</a>
+                <a href="/expert/profile.html" class="workspace-subnav-link"><i class="fa-solid fa-user-doctor"></i> Hồ sơ</a>
+            </nav>
+
+            <!-- Alert notification box -->
+            <div id="incomeAlertBox" class="alert" hidden></div>
+
+            <!-- Thẻ Tổng quan (Cards) -->
+            <div class="income-summary-grid">
+                <div class="income-stat-card">
+                    <span class="income-stat-label"><i class="fa-solid fa-wallet" style="color: #059669;"></i> Thu nhập thực nhận (12 tháng)</span>
+                    <span class="income-stat-value" id="statNetEarning">0 đ</span>
+                </div>
+                <div class="income-stat-card">
+                    <span class="income-stat-label"><i class="fa-solid fa-hourglass-half" style="color: #f59e0b;"></i> Chờ quyết toán (đã thu phí)</span>
+                    <span class="income-stat-value pending" id="statPendingSettlement">0 đ</span>
+                </div>
+                <div class="income-stat-card">
+                    <span class="income-stat-label"><i class="fa-solid fa-calendar-check" style="color: var(--primary-600);"></i> Tổng số buổi hoàn thành</span>
+                    <span class="income-stat-value" id="statTotalSessions" style="color: var(--text-main);">0</span>
+                </div>
+            </div>
+
+            <!-- Biểu đồ cột SVG thuần -->
+            <div class="income-chart-card">
+                <div class="income-chart-header">
+                    <h2 class="income-chart-title"><i class="fa-solid fa-chart-simple" style="color: var(--primary-600);"></i> Biểu đồ Thu nhập theo Tháng (đ)</h2>
+                    <span style="font-size:0.85rem; color:var(--text-muted);">12 tháng gần nhất</span>
+                </div>
+                <div class="svg-chart-container" id="svgChartWrap">
+                    <!-- SVG được render bằng JS thuần -->
+                </div>
+            </div>
+
+            <!-- Bảng giao dịch gần nhất -->
+            <div class="transactions-table-card">
+                <h2 class="income-chart-title" style="margin-bottom: 8px;"><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary-600);"></i> 10 Giao dịch gần nhất</h2>
+                <div class="transactions-table-wrap">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Thân chủ</th>
+                                <th>Dịch vụ</th>
+                                <th>Tổng tiền</th>
+                                <th>Phí sàn (15%)</th>
+                                <th>Thực nhận</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTbody">
+                            <tr>
+                                <td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">Đang tải dữ liệu giao dịch...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & MODALS Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Script -->
+    <script type="module" src="/js/expert/income-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Lịch Tham Vấn Tâm Lý | Trung tâm SHARE</title>
+    <meta name="description" content="Đặt lịch hẹn tư vấn và tham vấn tâm lý trực tiếp hoặc trực tuyến với chuyên gia hàng đầu tại Trung tâm SHARE.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="/images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Style System & Customer Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/customer-base.css">
+    <link rel="stylesheet" href="/css/customer-booking.css">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- STICKY NAVIGATION HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN BOOKING SECTION -->
+    <main class="customer-page-section">
+        <div class="customer-container">
+            <div class="customer-page-header">
+                <h1 class="customer-page-title">Đặt Lịch Tham Vấn Tâm Lý</h1>
+                <p class="customer-page-subtitle">Chọn chuyên gia, khung giờ phù hợp và hình thức tham vấn để được hỗ trợ chuyên sâu và bảo mật tuyệt đối.</p>
+            </div>
+
+            <!-- Khung thông báo chặn vai trò (Nếu không phải Customer) -->
+            <div id="roleAlertBox" class="alert" hidden></div>
+
+            <!-- Booking Form Card -->
+            <div class="booking-card" id="bookingCard">
+                <form id="bookingForm" novalidate>
+                    <!-- Bước 1: Chọn Chuyên gia -->
+                    <div class="form-step">
+                        <div class="step-header">
+                            <span class="step-number">1</span>
+                            <h2 class="step-title">Chọn Chuyên gia tham vấn *</h2>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="expertSelect">Danh sách Chuyên gia của SHARE</label>
+                            <select id="expertSelect" class="form-control" required>
+                                <option value="">-- Đang tải danh sách chuyên gia... --</option>
+                            </select>
+                        </div>
+                        <div id="expertBriefWrap" style="display: none; margin-top: 10px; font-size: 0.9rem; color: var(--text-muted);">
+                            <span id="expertSpecialty"></span> • <span id="expertPrice"></span>
+                        </div>
+                    </div>
+
+                    <!-- Bước 2: Chọn Khung giờ khả dụng -->
+                    <div class="form-step">
+                        <div class="step-header">
+                            <span class="step-number">2</span>
+                            <h2 class="step-title">Chọn Khung giờ hẹn *</h2>
+                        </div>
+                        <div id="slotsContainer" class="slots-container">
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">Vui lòng chọn chuyên gia ở bước trên để xem lịch rảnh.</p>
+                        </div>
+                        <input type="hidden" id="selectedSlotId" name="slot_id" required>
+                    </div>
+
+                    <!-- Bước 3: Hình thức tham vấn -->
+                    <div class="form-step">
+                        <div class="step-header">
+                            <span class="step-number">3</span>
+                            <h2 class="step-title">Hình thức tham vấn *</h2>
+                        </div>
+                        <div class="service-type-grid">
+                            <label class="service-type-card selected" id="typeOnlineLabel">
+                                <input type="radio" name="service_type" value="online" checked class="sr-only">
+                                <i class="fa-solid fa-video"></i>
+                                <div>
+                                    <strong style="display: block; font-size: 0.95rem;">Tư vấn Trực tuyến (Online)</strong>
+                                    <span style="font-size: 0.8rem; color: var(--text-muted);">Qua Zoom hoặc Google Meet</span>
+                                </div>
+                            </label>
+
+                            <label class="service-type-card" id="typeOfflineLabel">
+                                <input type="radio" name="service_type" value="offline" class="sr-only">
+                                <i class="fa-solid fa-building-user"></i>
+                                <div>
+                                    <strong style="display: block; font-size: 0.95rem;">Trực tiếp tại Trung tâm (Offline)</strong>
+                                    <span style="font-size: 0.8rem; color: var(--text-muted);">Tại văn phòng SHARE Hà Nội</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Bước 4: Vấn đề hoặc ghi chú -->
+                    <div class="form-step">
+                        <div class="step-header">
+                            <span class="step-number">4</span>
+                            <h2 class="step-title">Ghi chú vấn đề cần hỗ trợ (Tùy chọn)</h2>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="bookingNote" class="form-control" rows="3" maxlength="1000" aria-label="Ghi chú vấn đề cần hỗ trợ" placeholder="Mô tả ngắn gọn về tình trạng căng thẳng, lo âu hoặc điều bạn muốn chia sẻ với chuyên gia..."></textarea>
+                            <small style="display: block; text-align: right; color: var(--text-muted); margin-top: 4px;" id="noteCount">0 / 1000</small>
+                        </div>
+                    </div>
+
+                    <!-- Nút gửi yêu cầu -->
+                    <div style="margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary" id="confirmBookingBtn" style="width: 100%; padding: 14px; font-size: 1rem;">
+                            <i class="fa-regular fa-calendar-check"></i> Xác Nhận Đặt Lịch Hẹn
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & TOAST Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Scripts -->
+    <script type="module" src="/js/booking-page.js"></script>
+</body>
+</html>

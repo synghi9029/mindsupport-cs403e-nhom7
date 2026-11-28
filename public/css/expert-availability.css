@@ -1,0 +1,236 @@
+/**
+ * expert-availability.css - Quản lý Lịch rảnh của Chuyên gia
+ */
+
+.availability-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 28px;
+}
+
+@media (max-width: 868px) {
+  .availability-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.add-slot-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  height: fit-content;
+}
+
+.add-slot-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.duration-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.duration-btn {
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.duration-btn:hover {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+  color: var(--primary-800);
+}
+
+body.dark-mode .duration-btn:hover {
+  border-color: var(--primary-500);
+  background: var(--bg-card-subtle);
+  color: var(--primary-200);
+}
+
+.duration-btn.selected {
+  border-color: var(--primary-600);
+  background: var(--primary-50);
+  color: var(--primary-800);
+}
+
+body.dark-mode .duration-btn.selected {
+  background: rgba(20, 184, 166, 0.15);
+  color: var(--primary-200);
+}
+
+.slots-by-day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.day-group-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.day-group-header {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-700);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.dark-mode .day-group-header {
+  color: var(--primary-300);
+}
+
+.slots-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.expert-slot-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.01);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.expert-slot-item.locked {
+  background: rgba(239, 68, 68, 0.04);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.expert-slot-item.booked {
+  background: rgba(13, 148, 136, 0.04);
+  border-color: rgba(13, 148, 136, 0.3);
+}
+
+.slot-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slot-time-text {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.badge-slot {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+.badge-slot.available { background: #d1fae5; color: #065f46; }
+.badge-slot.booked { background: #dbeafe; color: #1e40af; }
+.badge-slot.locked { background: #fee2e2; color: #991b1b; }
+
+body.dark-mode .expert-slot-item {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+body.dark-mode .badge-slot.available {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+body.dark-mode .badge-slot.booked {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+body.dark-mode .badge-slot.locked {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+body.dark-mode .btn-slot-action:hover {
+  background: rgba(20, 184, 166, 0.16);
+  border-color: var(--primary-500);
+  color: var(--primary-200);
+}
+
+body.dark-mode .btn-slot-action.delete:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+.slot-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.btn-slot-action {
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-slot-action:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-500);
+  color: var(--primary-700);
+}
+
+.btn-slot-action.delete:hover {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .btn-slot-action {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-slot-card,
+  .day-group-card {
+    padding: 18px 16px;
+  }
+  .duration-selector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

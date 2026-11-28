@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập | Trung tâm Tham vấn - Trị liệu tâm lý SHARE</title>
+    <meta name="description" content="Đăng nhập tài khoản khách hàng hoặc chuyên gia tại Trung tâm tư vấn - Trị liệu tâm lý SHARE.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="/images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Style System & Auth Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/alert.css">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- STICKY NAVIGATION HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN LOGIN SECTION -->
+    <main class="auth-page-section">
+        <div class="container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <span class="auth-badge"><i class="fa-solid fa-shield-heart"></i> Cổng thông tin SHARE</span>
+                    <h1 class="auth-title">Đăng Nhập</h1>
+                    <p class="auth-subtitle">Chào mừng bạn quay trở lại. Vui lòng nhập thông tin tài khoản.</p>
+                </div>
+
+                <!-- Alert Messages -->
+                <div class="alert" id="authErrorAlert" hidden></div>
+                <div class="alert" id="authSuccessAlert" hidden></div>
+
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">Địa chỉ Email</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Mật khẩu</label>
+                        <div class="password-field-wrap">
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu của bạn" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-forgot-row">
+                        <a href="#forgotPasswordModal" class="auth-forgot-link" id="forgotPasswordLink">Quên mật khẩu?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-submit-btn" id="loginSubmitBtn">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Đăng nhập
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <span>Chưa có tài khoản?</span>
+                    <a href="/register.html">Đăng ký tài khoản mới</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & MODALS Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Modal Đặt lại mật khẩu (2 bước OTP) -->
+    <div class="modal-overlay" id="forgotPasswordModal" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle">
+        <div class="modal-card auth-modal-card">
+            <button type="button" class="modal-close-btn" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header auth-modal-header">
+                <h2 class="modal-title auth-modal-title" id="forgotPasswordTitle">Đặt lại mật khẩu</h2>
+            </div>
+
+            <div class="alert" id="forgotModalAlert" hidden></div>
+
+            <!-- Bước 1: Nhập Email nhận mã xác thực -->
+            <form id="forgotStep1Form" class="auth-form" novalidate>
+                <p class="auth-modal-desc">
+                    Nhập địa chỉ email đã đăng ký tài khoản để nhận mã xác thực 6 chữ số.
+                </p>
+                <div class="form-group">
+                    <label for="forgotEmail" class="form-label">Địa chỉ Email *</label>
+                    <input type="email" id="forgotEmail" class="form-control" placeholder="name@example.com" autocomplete="email" required>
+                </div>
+                <div class="auth-modal-actions">
+                    <button type="button" class="btn btn-outline" id="forgotPasswordCloseBtn">Hủy</button>
+                    <button type="submit" class="btn btn-primary" id="forgotSendOtpBtn">
+                        <i class="fa-regular fa-paper-plane"></i> Gửi mã xác thực
+                    </button>
+                </div>
+            </form>
+
+            <!-- Bước 2: Nhập mã OTP 6 số & mật khẩu mới -->
+            <form id="forgotStep2Form" class="auth-form" novalidate hidden>
+                <p class="auth-modal-desc">
+                    Nhập mã xác thực 6 chữ số đã gửi tới <strong id="resetTargetEmail"></strong> và thiết lập mật khẩu mới.
+                </p>
+                <div class="form-group">
+                    <label for="resetOtp" class="form-label">Mã xác thực (6 chữ số) *</label>
+                    <input type="text" id="resetOtp" class="form-control otp-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+                </div>
+                <div class="form-group">
+                    <label for="resetNewPassword" class="form-label">Mật khẩu mới (6 - 72 ký tự) *</label>
+                    <div class="password-field-wrap">
+                        <input type="password" id="resetNewPassword" class="form-control" placeholder="Nhập mật khẩu mới" autocomplete="new-password" required>
+                        <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="resetConfirmPassword" class="form-label">Xác nhận mật khẩu mới *</label>
+                    <div class="password-field-wrap">
+                        <input type="password" id="resetConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" required>
+                        <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="auth-modal-actions">
+                    <button type="button" class="btn btn-outline" id="forgotBackBtn">Quay lại</button>
+                    <button type="submit" class="btn btn-primary" id="forgotResetSubmitBtn">
+                        <i class="fa-solid fa-key"></i> Đặt lại mật khẩu
+                    </button>
+                </div>
+                <div class="forgot-resend-row">
+                    <button type="button" class="auth-forgot-link forgot-resend-btn" id="forgotResendBtn">Gửi lại mã xác thực</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page Script -->
+    <script type="module" src="/js/login-page.js"></script>
+</body>
+</html>

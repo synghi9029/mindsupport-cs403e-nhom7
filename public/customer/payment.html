@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán Phí Tham Vấn | Trung tâm SHARE</title>
+    <meta name="description" content="Thanh toán phí tham vấn tâm lý trực tuyến qua mã QR nhanh chóng, an toàn và bảo mật tại Trung tâm SHARE.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="/images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Style System & Customer Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/customer-base.css">
+    <link rel="stylesheet" href="/css/customer-appointments.css">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- STICKY NAVIGATION HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN PAYMENT SECTION -->
+    <main class="customer-page-section">
+        <div class="customer-container" style="max-width: 640px;">
+            <div class="customer-page-header">
+                <a href="/customer/appointments.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--primary-600); margin-bottom: 12px; font-weight: 600; text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách lịch hẹn
+                </a>
+                <h1 class="customer-page-title">Thanh Toán Phí Tham Vấn</h1>
+                <p class="customer-page-subtitle">Xác nhận thông tin buổi tư vấn và hoàn tất thanh toán để đảm bảo lịch hẹn của bạn.</p>
+            </div>
+
+            <nav class="workspace-subnav" aria-label="Điều hướng khu vực Khách hàng">
+                <a href="/customer/appointments.html" class="workspace-subnav-link active"><i class="fa-solid fa-calendar-check"></i> Lịch hẹn của tôi</a>
+                <a href="/customer/posts.html" class="workspace-subnav-link"><i class="fa-solid fa-pen-nib"></i> Bài viết của tôi</a>
+                <a href="/customer/reviews.html" class="workspace-subnav-link"><i class="fa-solid fa-star"></i> Đánh giá của tôi</a>
+                <a href="/customer/profile.html" class="workspace-subnav-link"><i class="fa-solid fa-user-gear"></i> Hồ sơ cá nhân</a>
+            </nav>
+
+            <!-- Khung cảnh báo vai trò -->
+            <div id="roleAlertBox" class="alert" hidden></div>
+
+            <!-- Card thanh toán -->
+            <div class="booking-card" id="paymentCard">
+                <div id="paymentLoading" style="text-align: center; padding: 30px; color: var(--text-muted);">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p>Đang tải thông tin phí tham vấn...</p>
+                </div>
+
+                <div id="paymentContent" style="display: none;">
+                    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">
+                        Tóm tắt buổi tham vấn
+                    </h3>
+
+                    <table class="payment-summary-table">
+                        <tbody>
+                            <tr>
+                                <th>Chuyên gia tham vấn:</th>
+                                <td id="summaryExpertName">--</td>
+                            </tr>
+                            <tr>
+                                <th>Hình thức tham vấn:</th>
+                                <td id="summaryServiceType">--</td>
+                            </tr>
+                            <tr>
+                                <th>Thời gian hẹn:</th>
+                                <td id="summaryDateTime">--</td>
+                            </tr>
+                            <tr>
+                                <th>Phí tham vấn chuẩn:</th>
+                                <td id="summaryBaseAmount">--</td>
+                            </tr>
+                            <tr>
+                                <th>Phí nền tảng SHARE:</th>
+                                <td id="summaryPlatformFee">--</td>
+                            </tr>
+                            <tr class="total-row">
+                                <th style="font-size: 1.05rem; font-weight: 700; color: var(--text-main);">Tổng thanh toán:</th>
+                                <td id="summaryTotalAmount">--</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="payment-qr-box" id="paymentQrBox">
+                        <div class="payment-qr-header">
+                            <strong><i class="fa-solid fa-qrcode"></i> Quét mã QR để thanh toán</strong>
+                            <span class="payment-qr-note">Mở ứng dụng ngân hàng hoặc ví điện tử để quét mã và giữ nguyên mã tham chiếu.</span>
+                        </div>
+                        <div class="payment-qr-body">
+                            <div class="payment-qr-image-wrap">
+                                <img id="paymentQrImg" class="payment-qr-img" alt="Mã QR thanh toán">
+                            </div>
+                            <div class="payment-qr-meta">
+                                <div class="payment-qr-meta-row">
+                                    <span>Số tiền:</span>
+                                    <strong id="paymentQrAmount">--</strong>
+                                </div>
+                                <div class="payment-qr-meta-row">
+                                    <span>Mã tham chiếu:</span>
+                                    <strong id="paymentQrRef">--</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 24px;">
+                        <button type="button" class="btn btn-primary" id="confirmPayBtn" style="width: 100%; padding: 14px; font-size: 1rem;">
+                            <i class="fa-solid fa-circle-check"></i> Xác nhận đã thanh toán
+                        </button>
+                        <p class="payment-security-note">
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                            Thông tin thanh toán và lịch hẹn của bạn được bảo mật tuyệt đối.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & TOAST Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Scripts -->
+    <script type="module" src="/js/customer/payment-page.js"></script>
+</body>
+</html>

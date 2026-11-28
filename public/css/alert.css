@@ -1,0 +1,126 @@
+/**
+ * alert.css - Component banner thông báo dùng chung (lỗi / thành công / cảnh báo).
+ * Cấu trúc do /js/alert-banner.js dựng ra:
+ *   <div class="alert alert-error" role="alert">
+ *     <span class="alert-icon"><i class="fa-solid fa-exclamation"></i></span>
+ *     <span class="alert-text">Nội dung</span>
+ *     <button class="alert-close" type="button">×</button>
+ *   </div>
+ * Màu lấy từ biến --danger/--success/--warning trong style.css (đã có bản dark mode).
+ */
+
+.alert {
+  --alert-accent: var(--danger);
+  --alert-bg: var(--danger-bg);
+  --alert-border: var(--danger-border);
+  --alert-text: var(--danger-text);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  border-radius: 10px;
+  color: var(--alert-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  animation: alert-in 0.2s ease-out;
+}
+
+/* Không bao giờ hiện khung rỗng: ẩn khi có thuộc tính hidden hoặc không có nội dung */
+.alert[hidden],
+.alert:empty {
+  display: none;
+}
+
+.alert-success {
+  --alert-accent: var(--success);
+  --alert-bg: var(--success-bg);
+  --alert-border: var(--success-border);
+  --alert-text: var(--success-text);
+}
+
+.alert-warning {
+  --alert-accent: var(--warning);
+  --alert-bg: var(--warning-bg);
+  --alert-border: var(--warning-border);
+  --alert-text: var(--warning-text);
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--alert-accent);
+  color: #ffffff;
+  font-size: 0.7rem;
+}
+
+body.dark-mode .alert-icon {
+  color: #0b1120;
+}
+
+.alert-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.alert-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -1px -4px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--alert-text);
+  font-size: 0.85rem;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+
+.alert-close:hover,
+.alert-close:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.15);
+  outline: none;
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .alert {
+    padding: 11px 12px;
+    gap: 10px;
+    font-size: 0.86rem;
+  }
+}
+

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân | Trung tâm SHARE</title>
+    <meta name="description" content="Quản lý và cập nhật thông tin cá nhân khách hàng, thay đổi mật khẩu tài khoản.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="/images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Style System & Customer Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/customer-base.css">
+    <link rel="stylesheet" href="/css/customer-profile.css">
+    <link rel="stylesheet" href="/css/alert.css">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- STICKY NAVIGATION HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN PROFILE SECTION -->
+    <main class="customer-page-section">
+        <div class="customer-container">
+            <div class="customer-page-header">
+                <h1 class="customer-page-title">Hồ Sơ Cá Nhân</h1>
+                <p class="customer-page-subtitle">Cập nhật thông tin liên hệ và quản lý bảo mật tài khoản của bạn.</p>
+            </div>
+
+            <nav class="workspace-subnav" aria-label="Điều hướng khu vực Khách hàng">
+                <a href="/customer/appointments.html" class="workspace-subnav-link"><i class="fa-solid fa-calendar-check"></i> Lịch hẹn của tôi</a>
+                <a href="/customer/posts.html" class="workspace-subnav-link"><i class="fa-solid fa-pen-nib"></i> Bài viết của tôi</a>
+                <a href="/customer/reviews.html" class="workspace-subnav-link"><i class="fa-solid fa-star"></i> Đánh giá của tôi</a>
+                <a href="/customer/profile.html" class="workspace-subnav-link active" aria-current="page"><i class="fa-solid fa-user-gear"></i> Hồ sơ cá nhân</a>
+            </nav>
+
+            <!-- Khung thông báo vai trò -->
+            <div id="roleAlertBox" class="alert" hidden></div>
+
+            <div id="profileContent" class="profile-grid">
+                <!-- Card 1: Thông tin cá nhân -->
+                <div class="profile-card">
+                    <h2 class="profile-section-title">
+                        <i class="fa-regular fa-id-card" style="color: var(--primary-600);"></i> Thông tin cơ bản
+                    </h2>
+
+                    <!-- In-page alerts for profile -->
+                    <div id="profileSuccessAlert" class="alert" hidden></div>
+                    <div id="profileErrorAlert" class="alert" hidden></div>
+
+                    <!-- Ảnh đại diện -->
+                    <div class="avatar-upload-row">
+                        <div class="avatar-preview-wrap" id="avatarPreviewWrap">
+                            <i class="fa-solid fa-user" aria-hidden="true"></i>
+                        </div>
+                        <div class="avatar-upload-info">
+                            <strong style="font-size: 0.95rem;">Ảnh đại diện</strong>
+                            <p class="avatar-upload-hint">Hỗ trợ ảnh JPG, PNG hoặc WebP, dung lượng tối đa 2MB.</p>
+                            <div class="avatar-upload-actions">
+                                <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" class="sr-only">
+                                <label for="avatarFileInput" class="btn btn-outline btn-sm avatar-upload-btn" id="avatarUploadBtn">
+                                    <i class="fa-solid fa-camera" aria-hidden="true"></i> Đổi ảnh đại diện
+                                </label>
+                                <span class="avatar-upload-status" id="avatarUploadStatus" aria-live="polite"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="profileForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="profileFullName">Họ và tên *</label>
+                                <input type="text" id="profileFullName" class="form-control" maxlength="150" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="profileEmail">Địa chỉ Email</label>
+                                <input type="email" id="profileEmail" class="form-control" disabled style="background: var(--bg-body); cursor: not-allowed;">
+                                <small style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; display: block;">Email định danh tài khoản, không thể thay đổi.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="profilePhone">Số điện thoại</label>
+                                <input type="tel" id="profilePhone" class="form-control" placeholder="0912345678" maxlength="20">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="profileDob">Ngày sinh</label>
+                                <input type="date" id="profileDob" class="form-control">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="profileGender">Giới tính</label>
+                                <select id="profileGender" class="form-control">
+                                    <option value="">-- Chưa chọn --</option>
+                                    <option value="male">Nam</option>
+                                    <option value="female">Nữ</option>
+                                    <option value="other">Khác</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label" for="profileAddress">Địa chỉ liên hệ</label>
+                                <input type="text" id="profileAddress" class="form-control" placeholder="Số nhà, tên đường, quận/huyện, tỉnh/thành..." maxlength="255">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                    <label class="form-label" for="profileBio" style="margin-bottom: 0;">Ghi chú tâm lý / Tiểu sử cá nhân</label>
+                                    <span id="bioCharCount" style="font-size: 0.8rem; color: var(--text-muted);">0 / 2000</span>
+                                </div>
+                                <textarea id="profileBio" class="form-control" rows="3" maxlength="2000" placeholder="Thông tin thêm về tiền sử sức khỏe tinh thần hoặc các mong muốn hỗ trợ..."></textarea>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                            <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+                                <i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Card 2: Đổi mật khẩu -->
+                <div class="profile-card">
+                    <h2 class="profile-section-title">
+                        <i class="fa-solid fa-lock" style="color: var(--primary-600);"></i> Đổi mật khẩu
+                    </h2>
+
+                    <!-- In-page alerts for password -->
+                    <div id="passwordSuccessAlert" class="alert" hidden></div>
+                    <div id="passwordErrorAlert" class="alert" hidden></div>
+
+                    <form id="passwordForm">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label class="form-label" for="currentPassword">Mật khẩu hiện tại *</label>
+                                <div class="password-field-wrap">
+                                    <input type="password" id="currentPassword" class="form-control" required placeholder="Nhập mật khẩu hiện tại">
+                                    <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="newPassword">Mật khẩu mới *</label>
+                                <div class="password-field-wrap">
+                                    <input type="password" id="newPassword" class="form-control" minlength="6" maxlength="72" required placeholder="Tối thiểu 6 ký tự">
+                                    <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="confirmPassword">Xác nhận mật khẩu mới *</label>
+                                <div class="password-field-wrap">
+                                    <input type="password" id="confirmPassword" class="form-control" minlength="6" maxlength="72" required placeholder="Nhập lại mật khẩu mới">
+                                    <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                            <button type="submit" class="btn btn-primary" id="changePasswordBtn">
+                                <i class="fa-solid fa-key"></i> Đổi mật khẩu
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & TOAST Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Scripts -->
+    <script type="module" src="/js/customer/profile-page.js"></script>
+</body>
+</html>

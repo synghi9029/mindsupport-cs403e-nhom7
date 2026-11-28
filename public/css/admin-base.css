@@ -1,0 +1,167 @@
+/* ==========================================================================
+   ADMIN BASE STYLESHEET (Khu Quản Trị SHARE)
+   ========================================================================== */
+
+.admin-page-section {
+    padding: 32px 0 60px;
+    background-color: var(--bg-main);
+    min-height: calc(100vh - 350px);
+}
+
+.admin-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.admin-page-header {
+    margin-bottom: 24px;
+}
+
+.admin-page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 6px;
+}
+
+.admin-page-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Secondary Navigation bar for Admin sections */
+.admin-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: var(--bg-card);
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-subnav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.admin-subnav-link:hover {
+    color: var(--primary-700);
+    background: var(--primary-50);
+}
+
+body.dark-mode .admin-subnav-link:hover {
+    color: var(--primary-200);
+    background: rgba(20, 184, 166, 0.14);
+}
+
+.admin-subnav-link.active {
+    color: #ffffff;
+    background: var(--primary-700);
+}
+
+/* Access Denied Card */
+.admin-access-denied-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    padding: 48px 24px;
+    text-align: center;
+    max-width: 540px;
+    margin: 40px auto;
+    box-shadow: var(--shadow-md);
+}
+
+.admin-denied-icon {
+    font-size: 56px;
+    color: #ef4444;
+    margin-bottom: 16px;
+}
+
+.admin-denied-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.admin-denied-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+/* Banner thông báo: dùng component dùng chung /css/alert.css (class "alert") */
+
+/* Modal Popup */
+.admin-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.admin-modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    max-width: 520px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: var(--shadow-xl);
+}
+
+.admin-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 12px;
+}
+
+.admin-modal-body {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.admin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+@media (max-width: 640px) {
+    .admin-subnav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .admin-subnav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .admin-modal-content {
+        padding: 20px 16px;
+    }
+}

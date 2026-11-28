@@ -1,0 +1,263 @@
+/* ==========================================================================
+   ADMIN DASHBOARD STYLESHEET
+   ========================================================================== */
+
+/* Pending actions alert bar */
+.admin-pending-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--primary-50);
+    border: 1px solid var(--primary-200);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    align-items: center;
+}
+
+body.dark-mode .admin-pending-bar {
+    background: rgba(20, 184, 166, 0.1);
+    border-color: rgba(45, 212, 191, 0.3);
+}
+
+.admin-pending-label {
+    font-weight: 700;
+    color: var(--primary-800);
+}
+
+body.dark-mode .admin-pending-label {
+    color: var(--primary-200);
+}
+
+.admin-pending-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-800);
+    text-decoration: none;
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--primary-200);
+    transition: all 0.2s ease;
+}
+
+.admin-pending-item:hover {
+    background: var(--primary-100);
+    color: var(--primary-900);
+}
+
+body.dark-mode .admin-pending-item {
+    color: var(--primary-200);
+    border-color: rgba(45, 212, 191, 0.35);
+}
+
+body.dark-mode .admin-pending-item:hover {
+    background: rgba(20, 184, 166, 0.22);
+    color: #ffffff;
+}
+
+.admin-pending-badge {
+    background: #b91c1c;
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* KPI Stat Cards Grid */
+.admin-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-kpi-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-kpi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.admin-kpi-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-kpi-icon {
+    font-size: 18px;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--bg-card-subtle);
+    color: var(--primary-700);
+}
+
+body.dark-mode .admin-kpi-icon {
+    color: var(--primary-300);
+}
+
+.admin-kpi-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.admin-kpi-subtext {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Dashboard Two-Column Section */
+.admin-dashboard-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+    .admin-dashboard-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Pure SVG / CSS 12-Month Revenue Chart */
+.admin-chart-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-svg-chart {
+    width: 100%;
+    min-width: 500px;
+    height: 240px;
+    display: block;
+}
+
+.admin-svg-chart rect[fill="#0284c7"] {
+    fill: var(--primary-700);
+}
+
+.admin-svg-chart text[fill="#0284c7"] {
+    fill: var(--primary-700);
+}
+
+body.dark-mode .admin-svg-chart line {
+    stroke: var(--border-subtle);
+}
+
+body.dark-mode .admin-svg-chart rect[fill="#0284c7"] {
+    fill: var(--primary-500);
+}
+
+body.dark-mode .admin-svg-chart rect[fill="#e2e8f0"] {
+    fill: var(--bg-card-subtle);
+}
+
+body.dark-mode .admin-svg-chart text[fill="#64748b"] {
+    fill: var(--text-muted);
+}
+
+body.dark-mode .admin-svg-chart text[fill="#0284c7"] {
+    fill: var(--primary-300);
+}
+
+/* Top Experts Ranking */
+.admin-top-experts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-top-expert-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--bg-main);
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+}
+
+.admin-top-expert-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-top-expert-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-subtle);
+}
+
+.admin-top-expert-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 2px;
+}
+
+.admin-top-expert-specialty {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.admin-top-expert-stat {
+    text-align: right;
+}
+
+.admin-top-expert-earning {
+    font-size: 14px;
+    font-weight: 700;
+    color: #047857;
+}
+
+body.dark-mode .admin-top-expert-earning {
+    color: #6ee7b7;
+}
+
+.admin-top-expert-sessions {
+    font-size: 12px;
+    color: var(--text-muted);
+}

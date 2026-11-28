@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hồ sơ chuyên gia tham vấn tâm lý và thiết lập tài khoản tại SHARE.">
+    <title>Hồ sơ Chuyên gia - SHARE</title>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Style System & Expert Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/expert-base.css">
+    <link rel="stylesheet" href="/css/expert-profile.css">
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="expert-page-section" id="expertPageContainer">
+        <div class="expert-container">
+            <header class="expert-page-header">
+                <h1 class="expert-page-title">Hồ sơ Chuyên gia</h1>
+                <p class="expert-page-subtitle">Cập nhật thông tin chuyên môn, mức phí tham vấn và bảo mật tài khoản</p>
+            </header>
+
+            <nav class="workspace-subnav" aria-label="Điều hướng khu vực Chuyên gia">
+                <a href="/expert/appointments.html" class="workspace-subnav-link"><i class="fa-solid fa-calendar-check"></i> Lịch hẹn</a>
+                <a href="/expert/posts.html" class="workspace-subnav-link"><i class="fa-solid fa-pen-nib"></i> Bài viết của tôi</a>
+                <a href="/expert/availability.html" class="workspace-subnav-link"><i class="fa-solid fa-clock"></i> Lịch rảnh</a>
+                <a href="/expert/income.html" class="workspace-subnav-link"><i class="fa-solid fa-wallet"></i> Thu nhập</a>
+                <a href="/expert/stats.html" class="workspace-subnav-link"><i class="fa-solid fa-chart-pie"></i> Thống kê</a>
+                <a href="/expert/profile.html" class="workspace-subnav-link active" aria-current="page"><i class="fa-solid fa-user-doctor"></i> Hồ sơ</a>
+            </nav>
+
+            <!-- Banner trạng thái phê duyệt (Pending / Approved) -->
+            <div id="approvalStatusBanner" style="display:none;"></div>
+
+            <!-- Khu vực Ảnh đại diện -->
+            <section class="avatar-upload-card" aria-label="Ảnh đại diện chuyên gia">
+                <div class="avatar-preview-wrap" id="avatarPreviewWrap">
+                    <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+                </div>
+                <div class="avatar-upload-info">
+                    <div class="avatar-upload-title">Ảnh đại diện chuyên gia</div>
+                    <p class="avatar-upload-hint">Hỗ trợ ảnh JPG, PNG hoặc WebP, dung lượng tối đa 2MB. Ảnh chân dung rõ nét giúp thân chủ tin tưởng và dễ nhận diện hơn.</p>
+                    <div class="avatar-upload-actions">
+                        <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" class="sr-only">
+                        <label for="avatarFileInput" class="btn btn-outline btn-sm avatar-upload-btn" id="avatarUploadBtn">
+                            <i class="fa-solid fa-camera" aria-hidden="true"></i> Chọn ảnh đại diện
+                        </label>
+                        <span class="avatar-upload-status" id="avatarUploadStatus" aria-live="polite"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alert notification box -->
+            <div id="profileAlertBox" class="alert" hidden></div>
+
+            <!-- Card 1: Thông tin chuyên môn & cá nhân -->
+            <section class="profile-card">
+                <h2 class="profile-card-title"><i class="fa-solid fa-user-doctor" style="color:var(--primary-600);"></i> Thông tin Chuyên môn & Liên hệ</h2>
+                
+                <form id="expertProfileForm">
+                    <div class="profile-form-grid-2">
+                        <div class="form-group">
+                            <label for="profFullName" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Họ và tên *</label>
+                            <input type="text" id="profFullName" required class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profEmail" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Email (Không đổi)</label>
+                            <input type="email" id="profEmail" disabled class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:rgba(0,0,0,0.05); color:var(--text-muted); cursor:not-allowed;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profPhone" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Số điện thoại</label>
+                            <input type="tel" id="profPhone" placeholder="09xxxxxxxx" class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profExpYears" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Số năm kinh nghiệm</label>
+                            <input type="number" id="profExpYears" min="0" max="60" class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                        </div>
+                    </div>
+
+                    <div class="profile-form-grid-2">
+                        <div class="form-group">
+                            <label for="profSpecialty" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Chuyên ngành / Lĩnh vực chuyên sâu</label>
+                            <input type="text" id="profSpecialty" placeholder="Ví dụ: Tâm lý lâm sàng, Trị liệu nhận thức CBT..." class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profPrice" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Phí tham vấn mỗi buổi (VNĐ) *</label>
+                            <input type="number" id="profPrice" required min="50000" max="10000000" step="10000" placeholder="500000" class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:18px;">
+                        <label for="profQualifications" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Bằng cấp & Chứng chỉ hành nghề</label>
+                        <textarea id="profQualifications" rows="3" class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main); line-height:1.5;"></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:24px;">
+                        <label for="profBio" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Giới thiệu bản thân & Phương pháp tiếp cận</label>
+                        <textarea id="profBio" rows="4" class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main); line-height:1.5;"></textarea>
+                    </div>
+
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary" id="btnSaveProfile">
+                            <i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi hồ sơ
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Card 2: Đổi mật khẩu -->
+            <section class="profile-card">
+                <h2 class="profile-card-title"><i class="fa-solid fa-lock" style="color:var(--primary-600);"></i> Đổi mật khẩu tài khoản</h2>
+                <div id="passwordAlertBox" class="alert" hidden></div>
+
+                <form id="changePasswordForm">
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:18px; margin-bottom:20px;">
+                        <div class="form-group">
+                            <label for="currentPassword" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Mật khẩu hiện tại *</label>
+                            <div class="password-field-wrap">
+                                <input type="password" id="currentPassword" required class="form-input" style="width:100%; padding:10px 42px 10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                                <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Mật khẩu mới * (≥ 6 ký tự)</label>
+                            <div class="password-field-wrap">
+                                <input type="password" id="newPassword" required minlength="6" class="form-input" style="width:100%; padding:10px 42px 10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                                <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Xác nhận mật khẩu mới *</label>
+                            <div class="password-field-wrap">
+                                <input type="password" id="confirmPassword" required minlength="6" class="form-input" style="width:100%; padding:10px 42px 10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                                <button type="button" class="password-toggle-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-outline" id="btnChangePassword">
+                            <i class="fa-solid fa-key"></i> Cập nhật mật khẩu
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & MODALS Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Script -->
+    <script type="module" src="/js/expert/profile-page.js"></script>
+</body>
+</html>

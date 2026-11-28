@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Phê duyệt bài viết và tin tức hệ thống SHARE dành cho Quản trị viên.">
+    <title>Duyệt Bài đăng - SHARE</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/admin-base.css">
+    <link rel="stylesheet" href="/css/admin-tables.css">
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+</head>
+<body>
+
+    <div data-component="top-bar"></div>
+    <div data-component="header"></div>
+
+    <main class="admin-page-section" id="adminPageContainer">
+        <div class="admin-container">
+            <header class="admin-page-header">
+                <h1 class="admin-page-title">Phê duyệt Bài viết</h1>
+                <p class="admin-page-subtitle">Kiểm duyệt nội dung bài đăng trước khi công bố ra cộng đồng</p>
+            </header>
+
+            <nav class="admin-subnav" aria-label="Thanh điều hướng Quản trị">
+                <a href="/admin/dashboard.html" class="admin-subnav-link"><i class="fa-solid fa-chart-pie"></i> Tổng quan</a>
+                <a href="/admin/users.html" class="admin-subnav-link"><i class="fa-solid fa-users"></i> Người dùng</a>
+                <a href="/admin/experts.html" class="admin-subnav-link"><i class="fa-solid fa-user-doctor"></i> Duyệt chuyên gia</a>
+                <a href="/admin/posts.html" class="admin-subnav-link active"><i class="fa-solid fa-newspaper"></i> Duyệt bài đăng</a>
+                <a href="/admin/messages.html" class="admin-subnav-link"><i class="fa-solid fa-envelope"></i> Tin liên hệ</a>
+                <a href="/admin/settings.html" class="admin-subnav-link"><i class="fa-solid fa-gear"></i> Cài đặt</a>
+                <a href="/admin/logs.html" class="admin-subnav-link"><i class="fa-solid fa-clock-rotate-left"></i> Nhật ký</a>
+            </nav>
+
+            <div id="statusAlertBox" class="alert" hidden></div>
+
+            <div class="admin-toolbar">
+                <div class="admin-toolbar-filters">
+                    <label for="postStatusFilter" class="admin-filter-label">Trạng thái:</label>
+                    <select id="postStatusFilter" class="admin-select">
+                        <option value="pending" selected>Chờ phê duyệt (pending)</option>
+                        <option value="approved">Đã phê duyệt (approved)</option>
+                        <option value="rejected">Bị từ chối (rejected)</option>
+                        <option value="all">Tất cả bài viết</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Tiêu đề bài viết</th>
+                            <th>Chuyên mục</th>
+                            <th>Tác giả</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày gửi</th>
+                            <th style="text-align: right;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="postsTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #64748b; padding: 24px;">
+                                <i class="fa-solid fa-spinner fa-spin"></i> Đang tải danh sách bài viết...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Preview Modal (Content purely rendered with textContent) -->
+    <div id="previewModal" class="admin-modal-backdrop" style="display: none;">
+        <div class="admin-modal-content" style="max-width: 700px; max-height: 85vh; overflow-y: auto;">
+            <h3 class="admin-modal-title" id="previewTitle"></h3>
+            <div class="admin-modal-meta" id="previewMeta"></div>
+            <div class="admin-modal-section-label">Tóm tắt:</div>
+            <p id="previewSummary" class="admin-modal-surface"></p>
+            <div class="admin-modal-section-label">Nội dung chi tiết:</div>
+            <div id="previewContent" class="admin-modal-content-box"></div>
+            <div class="admin-modal-actions">
+                <button type="button" id="previewCloseBtn" class="admin-btn admin-btn-outline">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Post Modal -->
+    <div id="rejectPostModal" class="admin-modal-backdrop" style="display: none;">
+        <div class="admin-modal-content">
+            <h3 class="admin-modal-title">Từ chối bài viết</h3>
+            <p class="admin-modal-body" id="rejectPostTitle"></p>
+            <div class="admin-form-group">
+                <label for="rejectPostReason" class="admin-form-label">Lý do từ chối (tùy chọn):</label>
+                <textarea id="rejectPostReason" class="admin-form-textarea" placeholder="Nêu lý do vi phạm hoặc cần chỉnh sửa..." maxlength="500"></textarea>
+            </div>
+            <div class="admin-modal-actions">
+                <button type="button" id="rejectPostCancelBtn" class="admin-btn admin-btn-outline">Hủy bỏ</button>
+                <button type="button" id="rejectPostConfirmBtn" class="admin-btn admin-btn-danger">Xác nhận từ chối</button>
+            </div>
+        </div>
+    </div>
+
+    <div data-component="footer"></div>
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <script type="module" src="/js/admin/posts-page.js"></script>
+</body>
+</html>

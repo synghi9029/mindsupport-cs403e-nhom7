@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đội Ngũ Chuyên Gia Tâm Lý | Trung tâm SHARE</title>
+    <meta name="description" content="Danh sách đội ngũ chuyên gia tâm lý giàu kinh nghiệm, tận tâm, chuyên nghiệp tại Trung tâm SHARE.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="/images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/public-pages.css">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- STICKY NAVIGATION HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN SECTION -->
+    <main class="public-page-section">
+        <div class="public-container">
+            <div class="public-page-header">
+                <h1 class="public-page-title">Đội Ngũ Chuyên Gia</h1>
+                <p class="public-page-subtitle">Các chuyên gia tâm lý học, tham vấn trị liệu được đào tạo bài bản và giàu kinh nghiệm luôn sẵn sàng đồng hành cùng bạn.</p>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="public-filter-bar">
+                <div class="public-search-bar">
+                    <i class="fa-solid fa-magnifying-glass public-search-icon"></i>
+                    <input type="text" id="expertSearchInput" class="public-search-input" aria-label="Tìm theo tên chuyên gia hoặc chuyên môn" placeholder="Tìm theo tên chuyên gia hoặc chuyên môn...">
+                </div>
+                <select id="expertSpecialtyFilter" class="public-filter-select" aria-label="Lọc theo chuyên khoa">
+                    <option value="">Tất cả chuyên khoa</option>
+                    <option value="Tâm lý lâm sàng">Tâm lý lâm sàng</option>
+                    <option value="trẻ em">Trẻ em &amp; Vị thành niên</option>
+                    <option value="Học đường">Tâm lý học đường</option>
+                    <option value="gia đình">Khủng hoảng gia đình</option>
+                </select>
+                <select id="expertMinExpFilter" class="public-filter-select" aria-label="Lọc theo số năm kinh nghiệm">
+                    <option value="">Mọi kinh nghiệm</option>
+                    <option value="5">Từ 5 năm</option>
+                    <option value="10">Từ 10 năm</option>
+                    <option value="15">Từ 15 năm</option>
+                </select>
+            </div>
+
+            <!-- Experts Grid -->
+            <div id="expertsListContainer" class="experts-grid">
+                <div style="text-align: center; grid-column: 1 / -1; padding: 40px; color: var(--text-muted);">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p>Đang tải danh sách chuyên gia...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & TOAST Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Module Script -->
+    <script type="module" src="/js/experts-page.js"></script>
+</body>
+</html>

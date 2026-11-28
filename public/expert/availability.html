@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quản lý lịch rảnh và khung giờ làm việc tham vấn của Chuyên gia SHARE.">
+    <title>Quản lý Lịch rảnh - Chuyên gia SHARE</title>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Style System & Expert Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/expert-base.css">
+    <link rel="stylesheet" href="/css/expert-availability.css">
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="expert-page-section" id="expertPageContainer">
+        <div class="expert-container">
+            <header class="expert-page-header">
+                <h1 class="expert-page-title">Quản lý Lịch rảnh & Khung giờ</h1>
+                <p class="expert-page-subtitle">Thiết lập các khung giờ rảnh để thân chủ có thể đăng ký lịch tham vấn tâm lý</p>
+            </header>
+
+            <nav class="workspace-subnav" aria-label="Điều hướng khu vực Chuyên gia">
+                <a href="/expert/appointments.html" class="workspace-subnav-link"><i class="fa-solid fa-calendar-check"></i> Lịch hẹn</a>
+                <a href="/expert/posts.html" class="workspace-subnav-link"><i class="fa-solid fa-pen-nib"></i> Bài viết của tôi</a>
+                <a href="/expert/availability.html" class="workspace-subnav-link active" aria-current="page"><i class="fa-solid fa-clock"></i> Lịch rảnh</a>
+                <a href="/expert/income.html" class="workspace-subnav-link"><i class="fa-solid fa-wallet"></i> Thu nhập</a>
+                <a href="/expert/stats.html" class="workspace-subnav-link"><i class="fa-solid fa-chart-pie"></i> Thống kê</a>
+                <a href="/expert/profile.html" class="workspace-subnav-link"><i class="fa-solid fa-user-doctor"></i> Hồ sơ</a>
+            </nav>
+
+            <!-- Alert notification box -->
+            <div id="availabilityAlertBox" class="alert" hidden></div>
+
+            <div class="availability-grid-layout">
+                <!-- Cột trái: Form tạo khung giờ -->
+                <section class="add-slot-card">
+                    <h3><i class="fa-solid fa-calendar-plus" style="color: var(--primary-600);"></i> Thêm Khung Giờ Mới</h3>
+                    
+                    <form id="createSlotForm">
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label for="slotDate" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Chọn ngày:</label>
+                            <input type="date" id="slotDate" required class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label for="slotStartTime" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Giờ bắt đầu:</label>
+                            <input type="time" id="slotStartTime" required class="form-input" style="width:100%; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-main);">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Thời lượng ca:</label>
+                            <div class="duration-selector" id="durationSelector">
+                                <button type="button" class="duration-btn" data-minutes="30">30p</button>
+                                <button type="button" class="duration-btn" data-minutes="45">45p</button>
+                                <button type="button" class="duration-btn selected" data-minutes="60">60p</button>
+                                <button type="button" class="duration-btn" data-minutes="90">90p</button>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <button type="submit" class="btn btn-primary" id="btnSubmitSingle" style="width:100%;">
+                                <i class="fa-solid fa-plus"></i> Thêm khung giờ này
+                            </button>
+                            <button type="button" class="btn btn-outline" id="btnGenerateWeek" style="width:100%;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Tạo nhanh 5 ngày trong tuần
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Cột phải: Danh sách slot theo ngày -->
+                <section>
+                    <div id="slotsContainer" class="slots-by-day-list">
+                        <div class="expert-empty-box">
+                            <i class="fa-solid fa-spinner fa-spin expert-empty-icon"></i>
+                            <p class="expert-empty-text">Đang tải danh sách khung giờ...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & MODALS Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Script -->
+    <script type="module" src="/js/expert/availability-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trung tâm tư vấn - Trị liệu tâm lý SHARE | Dịch vụ tư vấn tâm lý chuyên nghiệp</title>
+    <meta name="description" content="Trung tâm tư vấn - Trị liệu tâm lý SHARE là đơn vị cung cấp dịch vụ tham vấn tâm lý chuyên nghiệp, bảo mật cho trẻ em, thanh thiếu niên và người lớn tại Việt Nam.">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tham vấn - Trị liệu tâm lý SHARE">
+    <meta property="og:description" content="Trung tâm tư vấn - Trị liệu tâm lý SHARE - Tâm trí khỏe mạnh, cuộc sống tốt đẹp hơn">
+    <meta property="og:url" content="http://localhost:4000/">
+    <meta property="og:site_name" content="Tham vấn - Trị liệu tâm lý SHARE">
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Custom Style System & Header Auth Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         TOP BAR (Contact & Preferences)
+         ========================================== -->
+    <div data-component="top-bar"></div>
+
+    <!-- ==========================================
+         STICKY NAVIGATION HEADER
+         ========================================== -->
+    <div data-component="header"></div>
+
+    <!-- ==========================================
+         HERO SLIDESHOW SECTION
+         ========================================== -->
+    <section class="hero-slider-section" id="home">
+        <div class="slider-container">
+            <!-- Slide 1 -->
+            <div class="slide-item active">
+                <img src="images/Slider-2.jpg" alt="SHARE là ai" class="slide-bg-img">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="slide-content">
+                        <span class="slide-badge"><i class="fa-solid fa-shield-heart"></i> Đơn vị uy tín hàng đầu</span>
+                        <h1 class="slide-title">SHARE là ai? Đồng hành chăm sóc sức khỏe tinh thần</h1>
+                        <p class="slide-desc">Cung cấp dịch vụ tham vấn tâm lý chuyên nghiệp, bảo mật cho trẻ em, thanh thiếu niên và người lớn trên toàn quốc.</p>
+                        <div class="slide-actions">
+                            <button type="button" class="btn btn-accent" data-open-modal="bookingModal">
+                                <i class="fa-solid fa-paper-plane"></i> Đăng ký tham vấn
+                            </button>
+                            <a href="#services" class="btn btn-outline" style="color:#fff; border-color:#fff;">
+                                Tìm hiểu dịch vụ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide-item">
+                <img src="images/Slider-5.jpg" alt="Tham vấn trị liệu tâm lý" class="slide-bg-img">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="slide-content">
+                        <span class="slide-badge"><i class="fa-solid fa-user-doctor"></i> Trị liệu chuyên sâu</span>
+                        <h2 class="slide-title">Tham vấn – Trị liệu Tâm lý Cá nhân & Gia đình</h2>
+                        <p class="slide-desc">Không gian lắng nghe an toàn, đồng hành cùng bạn vượt qua khủng hoảng, trầm cảm, rối loạn lo âu và áp lực cuộc sống.</p>
+                        <div class="slide-actions">
+                            <button type="button" class="btn btn-accent" data-open-modal="bookingModal">
+                                Đặt lịch với chuyên gia
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide-item">
+                <img src="images/Slider-4.jpg" alt="Chuyên gia của SHARE" class="slide-bg-img">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="slide-content">
+                        <span class="slide-badge"><i class="fa-solid fa-award"></i> Đội ngũ chuẩn quốc tế</span>
+                        <h2 class="slide-title">Đội ngũ Chuyên gia Tâm lý Lâm sàng Giàu Kinh nghiệm</h2>
+                        <p class="slide-desc">Được đào tạo bài bản tại Pháp và các viện trường đầu ngành, tận tâm và thấu hiểu từng thân chủ.</p>
+                        <div class="slide-actions">
+                            <a href="#experts" class="btn btn-accent">Gặp gỡ chuyên gia</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide-item">
+                <img src="images/Slider-3.jpg" alt="Đào tạo tâm lý" class="slide-bg-img">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="slide-content">
+                        <span class="slide-badge"><i class="fa-solid fa-graduation-cap"></i> Đào tạo thực tiễn</span>
+                        <h2 class="slide-title">Đào tạo Chuyên sâu & Ứng dụng Tâm lý học</h2>
+                        <p class="slide-desc">Các khóa học ngắn hạn và dài hạn, bồi dưỡng kỹ năng sống và tâm lý học đường cho cá nhân, doanh nghiệp và nhà trường.</p>
+                        <div class="slide-actions">
+                            <a href="#services" class="btn btn-accent">Xem khóa học</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide-item">
+                <img src="images/Slider-1.jpg" alt="Quy trình tham vấn" class="slide-bg-img">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="slide-content">
+                        <span class="slide-badge"><i class="fa-solid fa-heart-pulse"></i> Quy trình chuẩn mực</span>
+                        <h2 class="slide-title">Quy trình Tham vấn Khoa học, Nhân văn & Bảo mật</h2>
+                        <p class="slide-desc">Lộ trình đánh giá bài bản, phác đồ can thiệp phù hợp và tôn trọng tuyệt đối tính riêng tư của bạn.</p>
+                        <div class="slide-actions">
+                            <button type="button" class="btn btn-accent" data-open-modal="bookingModal">
+                                Đăng ký tư vấn ngay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Navigation Controls -->
+        <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Slide trước">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="Slide tiếp">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Slider Dots -->
+        <div class="slider-dots">
+            <button type="button" class="dot-btn active" data-index="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot-btn" data-index="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot-btn" data-index="2" aria-label="Slide 3"></button>
+            <button type="button" class="dot-btn" data-index="3" aria-label="Slide 4"></button>
+            <button type="button" class="dot-btn" data-index="4" aria-label="Slide 5"></button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         HIGHLIGHT FEATURES STRIP
+         ========================================== -->
+    <section class="hotline-highlight-bar">
+        <div class="container">
+            <div class="features-strip">
+                <div class="feature-pill">
+                    <div class="feature-pill-icon"><i class="fa-solid fa-user-lock"></i></div>
+                    <div>
+                        <div class="feature-pill-title">Bảo Mật Tuyệt Đối</div>
+                        <div class="feature-pill-desc">Thông tin thân chủ được bảo vệ nghiêm ngặt</div>
+                    </div>
+                </div>
+                <div class="feature-pill">
+                    <div class="feature-pill-icon"><i class="fa-solid fa-certificate"></i></div>
+                    <div>
+                        <div class="feature-pill-title">Chuyên Gia Hàng Đầu</div>
+                        <div class="feature-pill-desc">Bằng cấp DESS Pháp & Tiến sĩ uy tín</div>
+                    </div>
+                </div>
+                <div class="feature-pill">
+                    <div class="feature-pill-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <div>
+                        <div class="feature-pill-title">Không Gian An Toàn</div>
+                        <div class="feature-pill-desc">Lắng nghe thấu cảm, không phán xét</div>
+                    </div>
+                </div>
+                <div class="feature-pill">
+                    <div class="feature-pill-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <div>
+                        <div class="feature-pill-title">Đặt Hẹn Nhanh Chóng</div>
+                        <div class="feature-pill-desc">Hỗ trợ trực tiếp & Trực tuyến linh hoạt</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CORE SERVICES SECTION
+         ========================================== -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fa-solid fa-briefcase"></i> Dịch vụ chuyên nghiệp</span>
+                <h2 class="section-title">Dịch Vụ Của Chúng Tôi</h2>
+                <p class="section-subtitle">SHARE cung cấp những công cụ phát triển cá nhân nhằm ứng phó với khó khăn tâm lý, thúc đẩy các mối quan hệ tích cực và tăng cường sự lành mạnh về thể chất và tinh thần.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/icon_2-300x300.png" alt="Tham vấn trị liệu tâm lý" class="service-icon-img" loading="lazy">
+                    </div>
+                    <h3 class="service-title">Tham vấn – Trị liệu tâm lý</h3>
+                    <p class="service-desc">Dịch vụ tham vấn, trị liệu tâm lý chuyên nghiệp, bảo mật dành cho người lớn và trẻ em đối diện với căng thẳng, trầm cảm, khủng hoảng.</p>
+                    <a href="#bookingModal" class="service-link" data-open-modal="bookingModal" data-expert="Tham vấn – Trị liệu tâm lý">
+                        Đặt lịch tư vấn <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/Dao-tao-tam-ly-2-500x500.png" alt="Đào tạo chuyên sâu về tâm lý" class="service-icon-img" loading="lazy">
+                    </div>
+                    <h3 class="service-title">Đào tạo chuyên sâu tâm lý</h3>
+                    <p class="service-desc">Các khóa học ngắn hạn và dài hạn về tâm lý học và ứng dụng thực tiễn trong các lĩnh vực trị liệu, giáo dục và quản trị nhân sự.</p>
+                    <a href="/dao-tao-tam-ly.html" class="service-link">
+                        Tìm hiểu khóa học <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/Ky-Nang-Song.png" alt="Đào tạo kỹ năng sống" class="service-icon-img" loading="lazy">
+                    </div>
+                    <h3 class="service-title">Đào tạo Kỹ năng sống</h3>
+                    <p class="service-desc">Các chương trình tư vấn, đào tạo Kỹ năng sống và Giá trị sống phù hợp với các lứa tuổi học sinh, sinh viên và người đi làm.</p>
+                    <a href="/ky-nang-song.html" class="service-link">
+                        Đăng ký chương trình <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/Tien-hon-nhan-3.png" alt="Lớp học tiền hôn nhân" class="service-icon-img" loading="lazy">
+                    </div>
+                    <h3 class="service-title">Lớp học tiền hôn nhân</h3>
+                    <p class="service-desc">Hành trình khám phá bản thân và người bạn đời, cơ hội trải nghiệm những bài học sâu sắc để xây dựng nền tảng hôn nhân hạnh phúc.</p>
+                    <a href="/lop-tien-hon-nhan.html" class="service-link">
+                        Tham gia lớp học <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         EXPERT TEAM SECTION
+         ========================================== -->
+    <section class="experts-section" id="experts">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fa-solid fa-users"></i> Chuyên gia tâm lý</span>
+                <h2 class="section-title">Chuyên Gia Của Chúng Tôi</h2>
+                <p class="section-subtitle">Đội ngũ nhà tâm lý học lâm sàng, thạc sĩ, tiến sĩ được đào tạo bài bản với hàng ngàn giờ can thiệp thực tế cho thân chủ.</p>
+            </div>
+
+            <div class="experts-grid">
+                <!-- Expert 1 -->
+                <div class="expert-card">
+                    <div class="expert-avatar-wrap">
+                        <img src="images/Jean-Noel-Croped-300x300.jpg" alt="Jean Noel Christine" class="expert-avatar-img" loading="lazy">
+                    </div>
+                    <div class="expert-info">
+                        <span class="expert-role-badge">Nhà phân tâm học</span>
+                        <h3 class="expert-name">Th.S Tâm lý lâm sàng, Jean Noel Christine</h3>
+                        <p class="expert-bio">Ông được cấp bằng chuyên ngành DESS – Nhà Tâm lý Lâm sàng và bệnh học tại Paris, Pháp. Ông có rất nhiều kinh nghiệm trong trị liệu tâm lý từ trẻ em đến người lớn, can thiệp các vấn đề hành vi, cảm xúc và sang chấn.</p>
+                        <div class="expert-card-footer">
+                            <button type="button" class="btn btn-primary btn-sm" data-open-modal="bookingModal" data-expert="Th.S Jean Noel Christine">
+                                <i class="fa-regular fa-calendar-check"></i> Đặt lịch hẹn
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expert 2 -->
+                <div class="expert-card">
+                    <div class="expert-avatar-wrap">
+                        <img src="images/avata-huong-tim-500x500-1.jpg" alt="Th.S Đoàn Thị Hương" class="expert-avatar-img" loading="lazy">
+                    </div>
+                    <div class="expert-info">
+                        <span class="expert-role-badge">Tâm lý lâm sàng</span>
+                        <h3 class="expert-name">Th.S Tâm lý lâm sàng Đoàn Thị Hương</h3>
+                        <p class="expert-bio">Chuyên ngành Tham vấn, Hỗ trợ tâm lý. Chị Đoàn Hương được đào tạo bài bản tại Khoa Tâm lý học, ĐH KHXH&NV và ĐH Giáo dục – ĐHQGHN, giàu kinh nghiệm trong tham vấn khủng hoảng gia đình và cá nhân.</p>
+                        <div class="expert-card-footer">
+                            <button type="button" class="btn btn-primary btn-sm" data-open-modal="bookingModal" data-expert="Th.S Đoàn Thị Hương">
+                                <i class="fa-regular fa-calendar-check"></i> Đặt lịch hẹn
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expert 3 -->
+                <div class="expert-card">
+                    <div class="expert-avatar-wrap">
+                        <img src="images/anh-chi-Hien-500x502.jpg" alt="TS Nguyễn Thị Thu Hiền" class="expert-avatar-img" loading="lazy">
+                    </div>
+                    <div class="expert-info">
+                        <span class="expert-role-badge">Tiến sĩ tâm lý</span>
+                        <h3 class="expert-name">TS. Tâm lý lâm sàng Nguyễn Thị Thu Hiền</h3>
+                        <p class="expert-bio">Chuyên sâu về tâm lý lâm sàng trẻ em, thanh thiếu niên và các vấn đề sức khoẻ tâm thần. Tiến sĩ Hiền có nhiều năm nghiên cứu và hỗ trợ phục hồi cho trẻ có rối loạn phổ tự kỷ và sang chấn học đường.</p>
+                        <div class="expert-card-footer">
+                            <button type="button" class="btn btn-primary btn-sm" data-open-modal="bookingModal" data-expert="TS. Nguyễn Thị Thu Hiền">
+                                <i class="fa-regular fa-calendar-check"></i> Đặt lịch hẹn
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expert 4 -->
+                <div class="expert-card">
+                    <div class="expert-avatar-wrap">
+                        <img src="images/Than-Thi-Man-150x150.jpg" alt="Th.S Thân Thị Mận" class="expert-avatar-img" loading="lazy">
+                    </div>
+                    <div class="expert-info">
+                        <span class="expert-role-badge">Tâm lý trẻ em</span>
+                        <h3 class="expert-name">Th.S Tâm lý Trẻ em & Vị thành niên Thân Thị Mận</h3>
+                        <p class="expert-bio">Thạc sĩ Tâm lý tốt nghiệp từ chương trình hợp tác giữa ĐH Toulouse le Mirail (Pháp) và ĐHKHXH&NV Hà Nội. Hơn 10 năm kinh nghiệm sư phạm và can thiệp tâm lý lứa tuổi dậy thì.</p>
+                        <div class="expert-card-footer">
+                            <button type="button" class="btn btn-primary btn-sm" data-open-modal="bookingModal" data-expert="Th.S Thân Thị Mận">
+                                <i class="fa-regular fa-calendar-check"></i> Đặt lịch hẹn
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 36px;">
+                <a href="/experts.html" class="btn btn-outline">
+                    <i class="fa-solid fa-users"></i> Xem tất cả chuyên gia
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CALL TO ACTION BANNER
+         ========================================== -->
+    <section class="banner-cta-section">
+        <div class="container">
+            <div class="banner-card">
+                <img src="images/Banner-dang-ky-tham-van.jpg" alt="Đăng ký tham vấn tâm lý" class="banner-card-img" loading="lazy">
+                <div class="banner-card-overlay"></div>
+                <div class="banner-card-content">
+                    <h2 class="banner-card-title">Bạn Đang Gặp Khó Khăn Về Tâm Lý?</h2>
+                    <p class="banner-card-desc">Hãy để các chuyên gia của SHARE đồng hành, lắng nghe và trợ giúp bạn tìm lại sự cân bằng, niềm vui và bình yên nội tại.</p>
+                    <button type="button" class="btn btn-accent" data-open-modal="bookingModal">
+                        <i class="fa-regular fa-paper-plane"></i> Đăng Ký Tham Vấn Ngay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         RECENT ACTIVITIES & NEWS SECTION
+         ========================================== -->
+    <section class="activities-section" id="activities">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fa-solid fa-bullhorn"></i> Tin tức & Hoạt động</span>
+                <h2 class="section-title">Hoạt Động Của Chúng Tôi</h2>
+                <p class="section-subtitle">Cập nhật những thông tin, thông báo và hoạt động mới nhất từ Trung tâm Tham vấn - Trị liệu tâm lý SHARE.</p>
+            </div>
+
+            <div class="activities-grid">
+                <!-- Activity 1 -->
+                <article class="activity-card" 
+                         data-read-article 
+                         data-title="Thông báo lịch nghỉ lễ Quốc Khánh 2/9"
+                         data-date="28/08/2026"
+                         data-img="images/anh-ktdt20240501083015-350x220.jpg"
+                         data-content="Thân gửi Quý Khách hàng, Quý Đối tác! Xin thông báo đến Quý Khách hàng, Quý Đối tác lịch nghỉ lễ như sau: – Thời gian nghỉ lễ Quốc Khánh từ: Chủ Nhật, ngày 30/08/2026 đến hết thứ Tư, ngày 02/09/2026. – Hoạt động trở lại: Thứ Năm, ngày 03/09/2026. Trong thời gian trên, nếu cần hỗ trợ khẩn cấp, Quý khách vui lòng gửi lời nhắn qua email share@sharevn.org. Chúc Quý khách một kỳ nghỉ an lành!">
+                    <div class="activity-thumb-wrap">
+                        <img src="images/anh-ktdt20240501083015-350x220.jpg" alt="Nghỉ lễ Quốc Khánh 2/9" class="activity-thumb-img" loading="lazy">
+                        <span class="activity-tag">Thông báo</span>
+                    </div>
+                    <div class="activity-body">
+                        <div class="activity-date"><i class="fa-regular fa-calendar"></i> 28/08/2026</div>
+                        <h3 class="activity-title">Thông báo lịch nghỉ lễ Quốc Khánh 2/9</h3>
+                        <p class="activity-excerpt">Thân gửi Quý Khách hàng, Quý Đối tác! Xin thông báo lịch nghỉ lễ Quốc Khánh từ Chủ Nhật đến hết thứ Tư...</p>
+                        <div class="activity-footer">
+                            <span class="service-link">Chi tiết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Activity 2 -->
+                <article class="activity-card"
+                         data-read-article
+                         data-title="Thông báo lịch nghỉ Lễ 30/4 – 1/5"
+                         data-date="29/04/2026"
+                         data-img="images/nam202430415duocnghimayng-1775733253888-1775857498923746735317-0-0-488-781-crop-1775857512786626300427-350x220.png"
+                         data-content="Thân gửi Quý khách hàng, Quý Đối tác! Xin thông báo đến Quý khách hàng, Quý Đối tác lịch nghỉ lễ 30/4 - 1/5: – Thời gian nghỉ lễ từ thứ Năm, ngày 30/04/2026 đến hết Chủ Nhật ngày 03/05/2026. – Hoạt động trở lại: thứ Hai, ngày 04/05/2026. Chúc Quý khách và gia đình có những ngày nghỉ sum vầy và ấm áp.">
+                    <div class="activity-thumb-wrap">
+                        <img src="images/nam202430415duocnghimayng-1775733253888-1775857498923746735317-0-0-488-781-crop-1775857512786626300427-350x220.png" alt="Nghỉ Lễ 30/4 - 1/5" class="activity-thumb-img" loading="lazy">
+                        <span class="activity-tag">Thông báo</span>
+                    </div>
+                    <div class="activity-body">
+                        <div class="activity-date"><i class="fa-regular fa-calendar"></i> 29/04/2026</div>
+                        <h3 class="activity-title">Thông báo lịch nghỉ Lễ 30/4 – 1/5</h3>
+                        <p class="activity-excerpt">Thân gửi Quý khách hàng, Quý Đối tác! Thông báo lịch nghỉ lễ 30/4 – 1/5 từ thứ Năm đến hết Chủ Nhật ngày 03/05/2026...</p>
+                        <div class="activity-footer">
+                            <span class="service-link">Chi tiết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Activity 3 -->
+                <article class="activity-card"
+                         data-read-article
+                         data-title="Thông báo lịch nghỉ lễ Giỗ Tổ Hùng Vương"
+                         data-date="24/04/2026"
+                         data-img="images/z7758922631856_b478e7c24a576dcbd0346ed2ffd5a1a3-350x220.jpg"
+                         data-content="Thân gửi Quý khách hàng, Quý Đối tác! Xin thông báo lịch nghỉ lễ Giỗ Tổ từ: Chủ Nhật, ngày 26/04/2026 đến hết Thứ Hai ngày 27/04/2026. – Hoạt động trở lại: Thứ Ba, ngày 28/04/2026. SHARE xin gửi lời chúc sức khoẻ và bình an tới toàn thể quý thân chủ và đối tác.">
+                    <div class="activity-thumb-wrap">
+                        <img src="images/z7758922631856_b478e7c24a576dcbd0346ed2ffd5a1a3-350x220.jpg" alt="Giỗ Tổ Hùng Vương" class="activity-thumb-img" loading="lazy">
+                        <span class="activity-tag">Thông báo</span>
+                    </div>
+                    <div class="activity-body">
+                        <div class="activity-date"><i class="fa-regular fa-calendar"></i> 24/04/2026</div>
+                        <h3 class="activity-title">Thông báo lịch nghỉ lễ Giỗ Tổ Hùng Vương</h3>
+                        <p class="activity-excerpt">Thông báo lịch nghỉ lễ Giỗ Tổ Hùng Vương từ Chủ Nhật ngày 26/04/2026 đến hết Thứ Hai ngày 27/04/2026...</p>
+                        <div class="activity-footer">
+                            <span class="service-link">Chi tiết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div style="text-align: center; margin-top: 36px;">
+                <a href="/posts.html?category=activity" class="btn btn-outline">
+                    <i class="fa-solid fa-bullhorn"></i> Xem tất cả tin hoạt động
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SPECIAL TOPICS (CHUYÊN ĐỀ TÂM LÝ) WITH TABS
+         ========================================== -->
+    <section class="topics-section" id="topics">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fa-solid fa-book-open-reader"></i> Góc kiến thức chuyên môn</span>
+                <h2 class="section-title">Chuyên Đề Tâm Lý</h2>
+                <p class="section-subtitle">Kho bài viết phân tích chuyên sâu về hôn nhân gia đình, tâm lý trẻ em và các giải pháp vượt qua khủng hoảng tâm lý từ chuyên gia SHARE.</p>
+            </div>
+
+            <!-- Real-time Filter -->
+            <div style="max-width: 480px; margin: 0 auto 32px; position: relative;">
+                <input type="text" id="topicSearchInput" class="form-control" placeholder="🔍 Tìm kiếm bài viết theo từ khóa..." aria-label="Tìm kiếm bài viết theo từ khóa" style="padding-left: 18px; border-radius: 9999px;">
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="topics-tab-nav">
+                <button type="button" class="tab-nav-btn active" data-tab="tab-hon-nhan">
+                    <i class="fa-solid fa-ring"></i> Hôn nhân – Gia đình
+                </button>
+                <button type="button" class="tab-nav-btn" data-tab="tab-tre-em">
+                    <i class="fa-solid fa-children"></i> Trẻ em & Vị thành niên
+                </button>
+                <button type="button" class="tab-nav-btn" data-tab="tab-sang-chan">
+                    <i class="fa-solid fa-brain"></i> Sang chấn – Khủng hoảng
+                </button>
+            </div>
+
+            <!-- Tab Panel 1: Hôn nhân - Gia đình -->
+            <div class="tab-panel active" id="tab-hon-nhan">
+                <div class="topics-grid">
+                    <!-- Item 1 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Cha mẹ cần xây dựng lòng tin với trẻ vị thành niên"
+                         data-date="30/05/2022"
+                         data-img="images/Tu-van-tam-ly-cha-me-va-con-cai-350x220.jpg"
+                         data-content="Làm bạn với các con để hiểu tâm tư nguyện vọng. Một trong những vấn đề được nhiều phụ huynh quan tâm là làm thế nào để có thể nói chuyện và giữ sợi dây kết nối khi con cái bắt đầu bước vào lứa tuổi dậy thì. PGS. TS Nguyễn Thị Phương Hoa cho biết, ở tầm tuổi này, trẻ rất nhạy cảm với việc bị kiểm soát và cần được cha mẹ tin cậy, tôn trọng không gian cá nhân.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-cha-me-va-con-cai-350x220.jpg" alt="Cha mẹ và con cái" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 30/05/2022</div>
+                            <h4 class="topic-item-title">Cha mẹ cần xây dựng lòng tin với trẻ vị thành niên</h4>
+                            <p class="topic-item-desc">Làm bạn với các con để hiểu tâm tư nguyện vọng. Một trong những vấn đề được phụ huynh quan tâm...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Dấu hiệu của hôn nhân độc hại"
+                         data-date="12/03/2022"
+                         data-img="images/Tu-van-tam-ly-hon-nhan-doc-hai-350x220.jpg"
+                         data-content="Nếu không nhận ra cuộc hôn nhân đang đi theo hướng độc hại, vợ chồng không thể tìm ra giải pháp để cải thiện hoặc chẳng biết khi nào nên chấm dứt. Thái độ khinh miệt, coi thường, thao túng tâm lý (gaslighting) và thiếu sự an toàn cảm xúc là những dấu hiệu cảnh báo nghiêm trọng trong một mối quan hệ.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-hon-nhan-doc-hai-350x220.jpg" alt="Hôn nhân độc hại" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 12/03/2022</div>
+                            <h4 class="topic-item-title">Dấu hiệu của hôn nhân độc hại</h4>
+                            <p class="topic-item-desc">Nếu không nhận ra cuộc hôn nhân đang đi theo hướng tiêu cực, bạn sẽ dần kiệt quệ cảm xúc...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Cách chọn bạn đời hoàn hảo cho sự nghiệp"
+                         data-date="22/02/2022"
+                         data-img="images/Tu-van-tam-ly-chon-ban-doi-350x220.jpg"
+                         data-content="Đối với một người tham vọng, đặt mục tiêu phấn đấu sự nghiệp, kiểu người bạn đời nào sẽ phù hợp nhất? Nghiên cứu từ ĐH Washington đã chỉ ra rằng người có tính chu đáo, hỗ trợ tinh thần và tôn trọng mục tiêu của đối phương giúp cả hai phát triển bền vững hơn trong công việc và hạnh phúc gia đình.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-chon-ban-doi-350x220.jpg" alt="Chọn bạn đời" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 22/02/2022</div>
+                            <h4 class="topic-item-title">Cách chọn bạn đời hoàn hảo cho sự nghiệp</h4>
+                            <p class="topic-item-desc">Đối với một người tham vọng, đặt mục tiêu sự nghiệp, kiểu bạn đời nào sẽ phù hợp nhất?</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Hiệu ứng Romeo & Juliet: Càng cấm cản càng muốn làm"
+                         data-date="03/12/2021"
+                         data-img="images/Tu-van-tam-ly-hieu-ung-Romeo-va-Juliet-350x220.jpg"
+                         data-content="Khi sự lựa chọn tự do có hạn hay bị đe dọa, thì nhu cầu giữ lại sự tự do cho mình khiến chúng ta thèm muốn lựa chọn đó hơn rất nhiều so với trước đây. Đây là một cơ chế tâm lý phòng vệ tự nhiên giải thích các xung đột tình cảm tuổi dậy thì.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-hieu-ung-Romeo-va-Juliet-350x220.jpg" alt="Romeo và Juliet" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 03/12/2021</div>
+                            <h4 class="topic-item-title">Hiệu ứng Romeo & Juliet giải thích vì sao càng bị ngăn cấm càng cố làm</h4>
+                            <p class="topic-item-desc">Khi sự lựa chọn tự do bị đe dọa, con người có xu hướng bám víu và kháng cự mạnh mẽ...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Làm sao để thoát ra khỏi vòng xoáy ngoại tình tư tưởng?"
+                         data-date="06/11/2021"
+                         data-img="images/Tu-van-tam-ly-ngoai-tinh-tu-tuong-350x220.jpg"
+                         data-content="Ngoại tình tư tưởng là khi tâm tư, tình cảm và suy nghĩ hướng tới một người khác ngoài hôn nhân, dù chưa có yếu tố thể xác. Tình trạng này kéo dài làm suy giảm sự gắn kết hôn nhân và cần sự can thiệp tham vấn kịp thời.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-ngoai-tinh-tu-tuong-350x220.jpg" alt="Ngoại tình tư tưởng" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 06/11/2021</div>
+                            <h4 class="topic-item-title">Làm sao để thoát ra khỏi vòng xoáy ngoại tình tư tưởng?</h4>
+                            <p class="topic-item-desc">Ngoại tình tư tưởng gặm nhấm mối quan hệ hôn nhân như thế nào và cách tháo gỡ an toàn?</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Cách chuyển hóa tình cảm để vun đắp lại tình yêu"
+                         data-date="25/10/2021"
+                         data-img="images/Tu-van-tam-ly-chuyen-hoa-cam-xuc-ve-tinh-yeu-1-350x220.png"
+                         data-content="Tình yêu ra đi khi niềm tin bị hao mòn và hôn nhân rạn nứt. Việc học cách lắng nghe tích cực, bày tỏ nhu cầu và tha thứ là những bước thiết yếu để khôi phục lại ngọn lửa tình cảm ban đầu giữa hai người.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-chuyen-hoa-cam-xuc-ve-tinh-yeu-1-350x220.png" alt="Chuyển hóa cảm xúc" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 25/10/2021</div>
+                            <h4 class="topic-item-title">Cách chuyển hóa tình cảm để vun đắp lại tình yêu</h4>
+                            <p class="topic-item-desc">Trước khi kết hôn người ấy là tất cả, sau hôn nhân khoảng cách dần lớn lên. Làm sao hàn gắn?</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Panel 2: Trẻ em & Vị thành niên -->
+            <div class="tab-panel" id="tab-tre-em">
+                <div class="topics-grid">
+                    <!-- Item 1 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Áp lực phải hoàn hảo ở lứa tuổi học đường"
+                         data-date="22/01/2022"
+                         data-img="images/Tu-van-tam-ly-ap-luc-thi-cu-350x220.jpg"
+                         data-content="Gần hai mươi năm trước, tôi chứng kiến một học sinh chịu áp lực nặng nề vì là niềm tự hào của dòng họ. Áp lực phải luôn hoàn hảo, không được phép thất bại gây ra chứng rối loạn lo âu và trầm cảm học đường ngày càng gia tăng ở học sinh hiện đại.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-ap-luc-thi-cu-350x220.jpg" alt="Áp lực thi cử" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 22/01/2022</div>
+                            <h4 class="topic-item-title">Áp lực phải hoàn hảo</h4>
+                            <p class="topic-item-desc">Áp lực từ sự kỳ vọng của gia đình và xã hội đang đè nặng lên đôi vai của thế hệ trẻ...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Tự nhiên con bất thường: Nhận biết dấu hiệu lo âu ở trẻ"
+                         data-date="13/01/2022"
+                         data-img="images/Tu-van-tam-ly-tre-em-bat-thuong-350x220.jpg"
+                         data-content="Các nghiên cứu tâm lý đặc biệt quan tâm đến rối loạn tâm lý học đường. Rối loạn lo âu là vấn đề phổ biến nhất ở độ tuổi thanh thiếu niên, biểu hiện qua việc thu mình, cáu gắt vô cớ, mất ngủ và sụt giảm kết quả học tập đột ngột.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-tre-em-bat-thuong-350x220.jpg" alt="Trẻ em bất thường" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 13/01/2022</div>
+                            <h4 class="topic-item-title">Tự nhiên con bất thường</h4>
+                            <p class="topic-item-desc">Lo âu chồng chất lo âu. Làm sao để cha mẹ sớm phát hiện và hỗ trợ trẻ kịp thời?</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Điều hòa cảm giác cho trẻ tự kỷ"
+                         data-date="06/01/2022"
+                         data-img="images/Tu-van-tam-ly-Dieu-hoa-cam-giac-cho-tre-tu-ky.jpg"
+                         data-content="Rối loạn phổ tự kỷ ảnh hưởng sâu sắc đến khả năng tương tác và giao tiếp. Việc hỗ trợ điều hòa cảm giác giúp trẻ giảm thiểu sự quá tải thần kinh, dần thích nghi và mở rộng tương tác xã hội trong môi trường quen thuộc.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-Dieu-hoa-cam-giac-cho-tre-tu-ky.jpg" alt="Điều hòa cảm giác" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 06/01/2022</div>
+                            <h4 class="topic-item-title">Điều hòa cảm giác cho trẻ tự kỷ</h4>
+                            <p class="topic-item-desc">Các phương pháp can thiệp sớm và điều hòa cảm giác giúp trẻ tự kỷ hòa nhập cuộc sống...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Bạo lực ngôn ngữ làm thay đổi cấu trúc não trẻ"
+                         data-date="10/11/2021"
+                         data-img="images/Tu-van-tam-ly-bao-luc-ngon-ngu-350x220.jpg"
+                         data-content="Nghiên cứu của Đại học Harvard chỉ ra rằng những lời mắng mỏ hà khắc, xúc phạm danh dự lặp đi lặp lại có thể tác động tiêu cực đến cấu trúc não bộ và sự phát triển trí tuệ cảm xúc của trẻ nhỏ.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-bao-luc-ngon-ngu-350x220.jpg" alt="Bạo lực ngôn ngữ" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 10/11/2021</div>
+                            <h4 class="topic-item-title">Bạo lực ngôn ngữ làm thay đổi cấu trúc não trẻ</h4>
+                            <p class="topic-item-desc">Nghiên cứu khoa học về tác hại khôn lường của lời nói cay nghiệt trong giáo dục gia đình...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Hội chứng 'con vua': Hệ quả của nuông chiều sai cách"
+                         data-date="22/09/2021"
+                         data-img="images/Tu-van-tam-ly-hoi-chung-con-vua-350x220.jpg"
+                         data-content="Hội chứng 'con vua' là hệ quả của việc nuông chiều thái quá, khiến trẻ khi lớn lên mất khả năng tự lập, khó chịu đựng áp lực và dễ suy sụp khi bước ra ngoài xã hội.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-hoi-chung-con-vua-350x220.jpg" alt="Hội chứng con vua" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 22/09/2021</div>
+                            <h4 class="topic-item-title">Hội chứng ‘con vua’</h4>
+                            <p class="topic-item-desc">Nuông chiều sai cách tước đi khả năng kiên cường và tự chủ của con trẻ như thế nào?</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="5 thay đổi ở trẻ vị thành niên mà cha mẹ cần lưu ý"
+                         data-date="10/07/2021"
+                         data-img="images/Tu-van-tam-ly-Tre-vi-thanh-nien.jpg"
+                         data-content="Tuổi dậy thì là thời điểm biến động lớn về thể chất và tâm lý. Trẻ hình thành bản sắc cá nhân, mong muốn khẳng định mình và có thể phát triển những xung đột thế hệ nếu cha mẹ không thích ứng kịp.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-Tre-vi-thanh-nien.jpg" alt="Trẻ vị thành niên" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 10/07/2021</div>
+                            <h4 class="topic-item-title">5 thay đổi ở trẻ vị thành niên mà bạn cần lưu ý</h4>
+                            <p class="topic-item-desc">Nhận diện những chuyển biến tâm lý tự nhiên để xây dựng cầu nối thấu hiểu cùng con...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Panel 3: Sang chấn - Khủng hoảng -->
+            <div class="tab-panel" id="tab-sang-chan">
+                <div class="topics-grid">
+                    <!-- Item 1 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="10 lưu ý khi giao tiếp với người mắc trầm cảm"
+                         data-date="20/04/2022"
+                         data-img="images/TVTL-TRAM-CAM-350x220.jpg"
+                         data-content="Không đổ lỗi, thường xuyên giữ liên lạc, hỗ trợ công việc hằng ngày… là những hành vi thiết thực nhất. Trầm cảm không phải là sự lười biếng mà là một tình trạng y khoa cần sự nâng đỡ và điều trị chuyên sâu từ bác sĩ và chuyên gia tâm lý.">
+                        <div class="topic-item-thumb">
+                            <img src="images/TVTL-TRAM-CAM-350x220.jpg" alt="Giao tiếp với người trầm cảm" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 20/04/2022</div>
+                            <h4 class="topic-item-title">10 lưu ý khi giao tiếp với người mắc trầm cảm</h4>
+                            <p class="topic-item-desc">Đừng nói 'vui lên đi'. Hãy học cách hiện diện và thấu cảm đúng mực với người thân...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Rối loạn lo âu lan tỏa (GAD): Dấu hiệu và cách điều trị"
+                         data-date="28/12/2021"
+                         data-img="images/Tu-van-tam-ly-Roi-loan-lo-au-lan-toa-350x220.jpg"
+                         data-content="Hồi hộp, trống ngực, bồn chồn nóng ruột, vã mồ hôi dù đi khám thể chất đều bình thường. Đó có thể là biểu hiện của rối loạn lo âu lan tỏa (GAD) – một chứng bệnh phổ biến cần phác đồ can thiệp tâm lý kết hợp liệu pháp nhận thức hành vi (CBT).">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-Roi-loan-lo-au-lan-toa-350x220.jpg" alt="Rối loạn lo âu" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 28/12/2021</div>
+                            <h4 class="topic-item-title">Rối loạn lo âu lan tỏa</h4>
+                            <p class="topic-item-desc">Những cơn hồi hộp, bồn chồn không rõ lý do và cách lấy lại sự kiểm soát cảm xúc...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Vì sao một số người không thể vượt qua nỗi đau mất người thân?"
+                         data-date="29/09/2021"
+                         data-img="images/TVTL-noi-dau-mat-nguoi-than-350x220.jpg"
+                         data-content="Khi mất đi người thân thương, đau buồn là phản ứng bình thường. Tuy nhiên, nếu nỗi đau kéo dài dai dẳng, tê liệt khả năng hòa nhập và gây tuyệt vọng, thân chủ có thể đang trải qua trạng thái đau buồn phức tạp cần được trị liệu sang chấn.">
+                        <div class="topic-item-thumb">
+                            <img src="images/TVTL-noi-dau-mat-nguoi-than-350x220.jpg" alt="Nỗi đau mất người thân" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 29/09/2021</div>
+                            <h4 class="topic-item-title">Vì sao một số người không thể vượt qua nỗi đau mất người thân?</h4>
+                            <p class="topic-item-desc">Hiểu về các giai đoạn đau buồn và cách đồng hành cùng thân chủ tái hòa nhập cuộc sống...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Rối loạn Stress sau sang chấn (PTSD)"
+                         data-date="14/07/2021"
+                         data-img="images/Tu-van-tam-ly-roi-loan-stress-sau-sang-chan-350x220.jpg"
+                         data-content="PTSD là phản ứng tâm lý nặng nề sau các biến cố đe dọa tính mạng, tai nạn, bạo lực hay mất mát to lớn. Thân chủ thường bị hồi tưởng ám ảnh (flashbacks), ác mộng và né tránh các kích thích liên quan. Trị liệu chuyên sâu giúp giải tỏa những nút thắt cảm xúc dồn nén.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-roi-loan-stress-sau-sang-chan-350x220.jpg" alt="PTSD" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 14/07/2021</div>
+                            <h4 class="topic-item-title">Rối loạn Stress sau sang chấn (PTSD)</h4>
+                            <p class="topic-item-desc">Nguyên nhân, dấu hiệu nhận biết và các phương pháp trị liệu sang chấn tâm lý hiện đại...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Tự vượt qua trầm cảm: Bạn không hề đơn độc!"
+                         data-date="28/06/2021"
+                         data-img="images/Tu-van-tam-ly-tram-cam-350x220.jpg"
+                         data-content="Trầm cảm không phải là yếu đuối. Đó là một tín hiệu cho thấy tâm trí bạn đã phải gồng gánh quá nhiều trong thời gian dài. Hãy chủ động tìm kiếm sự giúp đỡ từ những người chuyên môn để từng bước bước ra khỏi màn đêm.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-tram-cam-350x220.jpg" alt="Vượt qua trầm cảm" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 28/06/2021</div>
+                            <h4 class="topic-item-title">Tự vượt qua trầm cảm: Bạn không hề đơn độc!</h4>
+                            <p class="topic-item-desc">Cách nhận diện triệu chứng sớm và mở lòng tiếp nhận trợ giúp tâm lý một cách an toàn...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="topic-item-card" data-read-article
+                         data-title="Những gánh nặng vô hình khi bạn thất nghiệp"
+                         data-date="26/06/2021"
+                         data-img="images/Tu-van-tam-ly-that-nghiep-350x220.jpg"
+                         data-content="Thất nghiệp không chỉ ảnh hưởng tài chính mà còn tàn phá lòng tự trọng và cảm giác có giá trị của một người. Quá trình tái cấu trúc niềm tin và phục hồi năng lượng tinh thần là chìa khóa để bắt đầu lại một chặng đường mới.">
+                        <div class="topic-item-thumb">
+                            <img src="images/Tu-van-tam-ly-that-nghiep-350x220.jpg" alt="Thất nghiệp" class="topic-item-img" loading="lazy">
+                        </div>
+                        <div class="topic-item-body">
+                            <div class="topic-item-date"><i class="fa-regular fa-clock"></i> 26/06/2021</div>
+                            <h4 class="topic-item-title">Những gánh nặng vô hình khi bạn thất nghiệp</h4>
+                            <p class="topic-item-desc">Áp lực tinh thần khi mất việc làm và phương thức vượt qua khủng hoảng định vị bản thân...</p>
+                            <span class="topic-item-link">Đọc bài viết <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 36px;">
+                <a href="/posts.html?category=topic" class="btn btn-outline">
+                    <i class="fa-solid fa-book-open"></i> Xem tất cả chuyên đề
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER SECTION
+         ========================================== -->
+    <div data-component="footer"></div>
+
+    <!-- ==========================================
+         FLOATING ACTION BUTTONS
+         ========================================== -->
+    <div data-component="floating-buttons"></div>
+
+
+    <!-- ==========================================
+         MODAL: ĐỌC CHI TIẾT BÀI VIẾT (READER)
+         ========================================== -->
+    <div data-component="article-reader-modal"></div>
+
+    <!-- Toast Notification Container -->
+    <div data-component="toast-container"></div>
+
+    <!-- Application Logic Script -->
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>

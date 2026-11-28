@@ -1,0 +1,352 @@
+/**
+ * customer-appointments.css - Danh sách lịch hẹn & Thanh toán sandbox
+ */
+
+.appointments-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.appointment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 22px 24px;
+  transition: all var(--transition-normal);
+}
+
+.appointment-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(13, 148, 136, 0.3);
+}
+
+.appt-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.appt-expert-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.appt-expert-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.appt-expert-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.appt-expert-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.appt-service-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Status Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-status.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+body.dark-mode .badge-status.pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+.badge-status.confirmed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+body.dark-mode .badge-status.confirmed {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.badge-status.completed {
+  background: #d1fae5;
+  color: #047857;
+}
+body.dark-mode .badge-status.completed {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.badge-status.cancelled {
+  background: #f1f5f9;
+  color: #475569;
+}
+body.dark-mode .badge-status.cancelled {
+  background: rgba(100, 116, 139, 0.25);
+  color: #cbd5e1;
+}
+
+/* Body & Details */
+.appt-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+}
+
+.appt-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.appt-detail-item i {
+  color: var(--primary-600);
+  font-size: 0.95rem;
+}
+
+.appt-note-box {
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  font-style: italic;
+}
+body.dark-mode .appt-note-box {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.appt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Thanh Toán Sandbox (/customer/payment.html) */
+.payment-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+}
+
+.payment-summary-table tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.payment-summary-table th,
+.payment-summary-table td {
+  padding: 12px 8px;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.payment-summary-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  width: 45%;
+}
+
+.payment-summary-table td {
+  color: var(--text-main);
+  font-weight: 700;
+  text-align: right;
+}
+
+.payment-summary-table tr.total-row {
+  border-top: 2px solid var(--primary-600);
+  border-bottom: none;
+}
+
+.payment-summary-table tr.total-row td {
+  font-size: 1.25rem;
+  color: var(--primary-600);
+}
+
+.sandbox-alert-banner {
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  color: #92400e;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.dark-mode .sandbox-alert-banner {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+  border-color: #f59e0b;
+}
+
+/* Khối QR thanh toán mô phỏng */
+.payment-qr-box {
+  background: var(--bg-main);
+  border: 1px dashed var(--primary-500);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+body.dark-mode .payment-qr-box {
+  background: rgba(20, 184, 166, 0.06);
+  border-color: rgba(20, 184, 166, 0.45);
+}
+
+.payment-qr-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 14px;
+  color: var(--text-main);
+  font-size: 0.98rem;
+}
+
+.payment-qr-header i {
+  color: var(--primary-600);
+}
+
+.payment-qr-note {
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  max-width: 380px;
+  line-height: 1.45;
+}
+
+.payment-security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.payment-security-note i {
+  color: var(--primary-600);
+}
+
+body.dark-mode .payment-security-note i {
+  color: var(--primary-400);
+}
+
+.payment-qr-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.payment-qr-image-wrap {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payment-qr-img {
+  width: 200px;
+  height: 200px;
+  display: block;
+}
+
+.payment-qr-meta {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payment-qr-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  padding: 6px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.payment-qr-meta-row strong {
+  color: var(--text-main);
+}
+
+@media (max-width: 480px) {
+  .appointment-card {
+    padding: 18px 16px;
+  }
+  .payment-summary-table th,
+  .payment-summary-table td {
+    padding: 10px 6px;
+    font-size: 0.86rem;
+  }
+  .payment-summary-table th {
+    width: auto;
+  }
+  .payment-qr-box {
+    padding: 16px 12px;
+  }
+  .payment-qr-meta-row {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.86rem;
+  }
+}

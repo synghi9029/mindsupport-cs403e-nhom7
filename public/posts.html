@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Viết & Chuyên Đề Tâm Lý | Trung tâm SHARE</title>
+    <meta name="description" content="Tổng hợp các bài viết chuyên môn tâm lý, góc nhìn tham vấn và thông tin hoạt động từ Trung tâm SHARE.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="/images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/public-pages.css">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- STICKY NAVIGATION HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN SECTION -->
+    <main class="public-page-section">
+        <div class="public-container">
+            <div class="public-page-header">
+                <h1 class="public-page-title">Góc Nhìn & Kiến Thức Tâm Lý</h1>
+                <p class="public-page-subtitle">Nơi chia sẻ những nghiên cứu tâm lý, kinh nghiệm thực tiễn và tin tức hoạt động hỗ trợ cộng đồng.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="public-tabs">
+                <button type="button" class="public-tab-btn active" data-category="">Tất cả</button>
+                <button type="button" class="public-tab-btn" data-category="topic">Chuyên đề</button>
+                <button type="button" class="public-tab-btn" data-category="activity">Tin hoạt động</button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="public-search-bar">
+                <i class="fa-solid fa-magnifying-glass public-search-icon"></i>
+                <input type="text" id="postSearchInput" class="public-search-input" placeholder="Tìm kiếm bài viết theo tiêu đề hoặc nội dung tóm tắt...">
+            </div>
+
+            <!-- Posts Grid -->
+            <div id="postsListContainer" class="posts-grid">
+                <div style="text-align: center; grid-column: 1 / -1; padding: 40px; color: var(--text-muted);">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p>Đang tải danh sách bài viết...</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div id="postsPagination" class="pagination-wrap"></div>
+        </div>
+    </main>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & TOAST Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Module Script -->
+    <script type="module" src="/js/posts-page.js"></script>
+</body>
+</html>

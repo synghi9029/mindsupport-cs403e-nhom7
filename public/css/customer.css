@@ -1,0 +1,9 @@
+/**
+ * customer.css - Tương thích ngược (đã tách module theo trang)
+ */
+@import url('/css/customer-base.css');
+@import url('/css/customer-booking.css');
+@import url('/css/customer-appointments.css');
+@import url('/css/customer-reviews.css');
+@import url('/css/customer-profile.css');
+@import url('/css/contact.css');

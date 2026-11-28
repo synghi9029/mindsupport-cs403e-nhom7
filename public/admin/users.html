@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quản lý người dùng hệ thống SHARE dành cho Quản trị viên.">
+    <title>Quản lý Người dùng - SHARE</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/admin-base.css">
+    <link rel="stylesheet" href="/css/admin-tables.css">
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+</head>
+<body>
+
+    <div data-component="top-bar"></div>
+    <div data-component="header"></div>
+
+    <main class="admin-page-section" id="adminPageContainer">
+        <div class="admin-container">
+            <header class="admin-page-header">
+                <h1 class="admin-page-title">Quản lý Người dùng</h1>
+                <p class="admin-page-subtitle">Xem danh sách, tìm kiếm và kiểm soát trạng thái hoạt động của tài khoản</p>
+            </header>
+
+            <nav class="admin-subnav" aria-label="Thanh điều hướng Quản trị">
+                <a href="/admin/dashboard.html" class="admin-subnav-link"><i class="fa-solid fa-chart-pie"></i> Tổng quan</a>
+                <a href="/admin/users.html" class="admin-subnav-link active"><i class="fa-solid fa-users"></i> Người dùng</a>
+                <a href="/admin/experts.html" class="admin-subnav-link"><i class="fa-solid fa-user-doctor"></i> Duyệt chuyên gia</a>
+                <a href="/admin/posts.html" class="admin-subnav-link"><i class="fa-solid fa-newspaper"></i> Duyệt bài đăng</a>
+                <a href="/admin/messages.html" class="admin-subnav-link"><i class="fa-solid fa-envelope"></i> Tin liên hệ</a>
+                <a href="/admin/settings.html" class="admin-subnav-link"><i class="fa-solid fa-gear"></i> Cài đặt</a>
+                <a href="/admin/logs.html" class="admin-subnav-link"><i class="fa-solid fa-clock-rotate-left"></i> Nhật ký</a>
+            </nav>
+
+            <div id="statusAlertBox" class="alert" hidden></div>
+
+            <!-- Toolbar & Filters -->
+            <div class="admin-toolbar">
+                <div class="admin-toolbar-filters">
+                    <input type="text" id="searchInput" class="admin-input admin-input-search" aria-label="Tìm theo tên, email hoặc số điện thoại" placeholder="Tìm theo tên, email, SĐT...">
+                    <select id="roleFilter" class="admin-select" aria-label="Lọc theo vai trò">
+                        <option value="">Tất cả vai trò</option>
+                        <option value="customer">Khách hàng</option>
+                        <option value="expert">Chuyên gia</option>
+                        <option value="admin">Quản trị viên</option>
+                    </select>
+                    <select id="statusFilter" class="admin-select" aria-label="Lọc theo trạng thái tài khoản">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="active">Hoạt động (active)</option>
+                        <option value="locked">Bị khóa (locked)</option>
+                    </select>
+                    <button type="button" id="filterBtn" class="admin-btn admin-btn-primary">
+                        <i class="fa-solid fa-filter"></i> Lọc
+                    </button>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Họ và tên</th>
+                            <th>Email</th>
+                            <th>Số điện thoại</th>
+                            <th>Vai trò</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th style="text-align: right;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; color: #64748b; padding: 24px;">
+                                <i class="fa-solid fa-spinner fa-spin"></i> Đang tải danh sách người dùng...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal for Lock/Unlock -->
+    <div id="confirmModal" class="admin-modal-backdrop" style="display: none;">
+        <div class="admin-modal-content">
+            <h3 class="admin-modal-title" id="modalTitle">Xác nhận thay đổi trạng thái</h3>
+            <p class="admin-modal-body" id="modalMessage"></p>
+            <div class="admin-modal-actions">
+                <button type="button" id="modalCancelBtn" class="admin-btn admin-btn-outline">Hủy bỏ</button>
+                <button type="button" id="modalConfirmBtn" class="admin-btn admin-btn-danger">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <div data-component="footer"></div>
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <script type="module" src="/js/admin/users-page.js"></script>
+</body>
+</html>

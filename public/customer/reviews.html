@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đánh Giá Của Tôi | Trung tâm SHARE</title>
+    <meta name="description" content="Quản lý và xem lại danh sách các đánh giá, phản hồi về chuyên gia tâm lý tại SHARE.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/cropped-Nhan-dang-Site-32x32.jpg" sizes="32x32">
+    <link rel="apple-touch-icon" href="/images/cropped-Nhan-dang-Site-180x180.jpg">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Style System & Customer Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/alert.css">
+    <link rel="stylesheet" href="/css/header-auth.css">
+    <link rel="stylesheet" href="/css/customer-base.css">
+    <link rel="stylesheet" href="/css/customer-appointments.css">
+    <link rel="stylesheet" href="/css/customer-reviews.css">
+</head>
+<body>
+
+    <!-- TOP BAR Component -->
+    <div data-component="top-bar"></div>
+
+    <!-- STICKY NAVIGATION HEADER Component -->
+    <div data-component="header"></div>
+
+    <!-- MAIN REVIEWS SECTION -->
+    <main class="customer-page-section">
+        <div class="customer-container">
+            <div class="customer-page-header" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+                <div>
+                    <h1 class="customer-page-title">Đánh Giá Của Tôi</h1>
+                    <p class="customer-page-subtitle">Xem lại và quản lý những phản hồi, đánh giá bạn đã dành cho các chuyên gia SHARE.</p>
+                </div>
+                <div>
+                    <a href="/customer/appointments.html" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Về lịch hẹn của tôi
+                    </a>
+                </div>
+            </div>
+
+            <nav class="workspace-subnav" aria-label="Điều hướng khu vực Khách hàng">
+                <a href="/customer/appointments.html" class="workspace-subnav-link"><i class="fa-solid fa-calendar-check"></i> Lịch hẹn của tôi</a>
+                <a href="/customer/posts.html" class="workspace-subnav-link"><i class="fa-solid fa-pen-nib"></i> Bài viết của tôi</a>
+                <a href="/customer/reviews.html" class="workspace-subnav-link active" aria-current="page"><i class="fa-solid fa-star"></i> Đánh giá của tôi</a>
+                <a href="/customer/profile.html" class="workspace-subnav-link"><i class="fa-solid fa-user-gear"></i> Hồ sơ cá nhân</a>
+            </nav>
+
+            <!-- Khung thông báo vai trò -->
+            <div id="roleAlertBox" class="alert" hidden></div>
+
+            <!-- Danh sách đánh giá -->
+            <div id="reviewsContainer" class="appointments-grid">
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p>Đang tải danh sách đánh giá của bạn...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Chỉnh sửa đánh giá -->
+    <div id="reviewModal" class="custom-modal-backdrop" style="display: none;">
+        <div class="custom-modal-card">
+            <h3 class="custom-modal-title">Chỉnh sửa đánh giá</h3>
+            <p class="custom-modal-desc">Cập nhật lại số sao hoặc nhận xét của bạn về chuyên gia.</p>
+            
+            <form id="reviewForm">
+                <input type="hidden" id="reviewEditId">
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label class="form-label">Chất lượng tham vấn (1 - 5 sao) *</label>
+                    <div class="star-rating-group" id="starRatingGroup">
+                        <button type="button" class="star-btn" data-star="1" aria-label="1 sao"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="2" aria-label="2 sao"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="3" aria-label="3 sao"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="4" aria-label="4 sao"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="5" aria-label="5 sao"><i class="fa-solid fa-star"></i></button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label class="form-label" for="reviewComment" style="margin-bottom: 0;">Nhận xét / Góp ý</label>
+                        <span id="reviewCharCount" style="font-size: 0.8rem; color: var(--text-muted);">0 / 1000</span>
+                    </div>
+                    <textarea id="reviewComment" class="form-control" rows="3" maxlength="1000" placeholder="Nhận xét của bạn..."></textarea>
+                </div>
+
+                <div class="custom-modal-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="reviewDismissBtn">Đóng</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="reviewSubmitBtn">
+                        <i class="fa-solid fa-check"></i> Lưu thay đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hộp xác nhận xóa đánh giá (không dùng browser confirm) -->
+    <div id="deleteReviewModal" class="custom-modal-backdrop" style="display: none;">
+        <div class="custom-modal-card">
+            <h3 class="custom-modal-title">Xác nhận xóa đánh giá</h3>
+            <p class="custom-modal-desc">Bạn có chắc chắn muốn xóa bài đánh giá này không? Thao tác này không thể hoàn tác.</p>
+            <div class="custom-modal-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="deleteReviewDismissBtn">Đóng</button>
+                <button type="button" class="btn btn-sm" id="deleteReviewConfirmBtn" style="background: #ef4444; color: #ffffff; border: none;">
+                    <i class="fa-solid fa-trash-can"></i> Xác nhận xóa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER Component -->
+    <div data-component="footer"></div>
+
+    <!-- FLOATING ACTIONS & TOAST Components -->
+    <div data-component="floating-buttons"></div>
+    <div data-component="toast-container"></div>
+
+    <!-- Page Scripts -->
+    <script type="module" src="/js/customer/reviews-page.js"></script>
+</body>
+</html>
