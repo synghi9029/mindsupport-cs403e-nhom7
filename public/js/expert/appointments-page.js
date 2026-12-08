@@ -17,7 +17,24 @@ function hideAlert() {
   clearAlert('statusAlertBox');
 }
 
-function showConfirmModal({ title, message, confirmText = 'Đồng ý', confirmClass = 'btn-primary', onConfirm }) {
+function isValidHttpsLink(val) {
+  if (!val) return true;
+  try {
+    const parsed = new URL(val);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function showConfirmModal({
+  title,
+  message,
+  confirmText = 'Đồng ý',
+  confirmClass = 'btn-primary',
+  meetingLinkField = null,
+  onConfirm
+}) {
   const existing = document.getElementById('customConfirmModal');
   if (existing) existing.remove();
 
@@ -38,6 +55,42 @@ function showConfirmModal({ title, message, confirmText = 'Đồng ý', confirmC
   descEl.textContent = message;
   card.appendChild(descEl);
 
+  let linkInput = null;
+  let linkErrorEl = null;
+  if (meetingLinkField) {
+    const fieldWrap = document.createElement('div');
+    fieldWrap.className = 'custom-modal-field';
+
+    const label = document.createElement('label');
+    label.className = 'custom-modal-label';
+    label.htmlFor = 'modalMeetingLinkInput';
+    label.textContent = meetingLinkField.label || 'Link phòng họp trực tuyến (Zoom / Google Meet)';
+    fieldWrap.appendChild(label);
+
+    linkInput = document.createElement('input');
+    linkInput.type = 'url';
+    linkInput.id = 'modalMeetingLinkInput';
+    linkInput.className = 'custom-modal-input';
+    linkInput.maxLength = 500;
+    linkInput.placeholder = 'https://meet.google.com/xxx-yyyy-zzz';
+    linkInput.value = meetingLinkField.initialValue || '';
+    fieldWrap.appendChild(linkInput);
+
+    if (meetingLinkField.hint) {
+      const hint = document.createElement('div');
+      hint.className = 'custom-modal-hint';
+      hint.textContent = meetingLinkField.hint;
+      fieldWrap.appendChild(hint);
+    }
+
+    linkErrorEl = document.createElement('div');
+    linkErrorEl.className = 'custom-modal-error';
+    linkErrorEl.hidden = true;
+    fieldWrap.appendChild(linkErrorEl);
+
+    card.appendChild(fieldWrap);
+  }
+
   const actions = document.createElement('div');
   actions.className = 'custom-modal-actions';
 
@@ -52,6 +105,20 @@ function showConfirmModal({ title, message, confirmText = 'Đồng ý', confirmC
   confirmBtn.className = `btn ${confirmClass}`;
   confirmBtn.textContent = confirmText;
   confirmBtn.addEventListener('click', () => {
+    if (linkInput) {
+      const val = linkInput.value.trim();
+      if (val && !isValidHttpsLink(val)) {
+        if (linkErrorEl) {
+          linkErrorEl.textContent = 'Link phòng họp phải bắt đầu bằng https:// (VD: https://meet.google.com/...)';
+          linkErrorEl.hidden = false;
+        }
+        linkInput.focus();
+        return;
+      }
+      backdrop.remove();
+      onConfirm(val);
+      return;
+    }
     backdrop.remove();
     onConfirm();
   });
@@ -61,21 +128,48 @@ function showConfirmModal({ title, message, confirmText = 'Đồng ý', confirmC
   card.appendChild(actions);
   backdrop.appendChild(card);
   document.body.appendChild(backdrop);
+
+  if (linkInput) {
+    linkInput.focus();
+  }
 }
 
-async function updateStatus(appointmentId, newStatus) {
+async function updateStatus(appointmentId, newStatus, meetingLink) {
   hideAlert();
   try {
+    const payload = { status: newStatus };
+    if (meetingLink !== undefined && meetingLink !== '') {
+      payload.meeting_link = meetingLink;
+    }
     const res = await fetch(`/api/appointments/${appointmentId}/status`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: newStatus })
+      body: JSON.stringify(payload)
     });
     const data = await res.json();
     if (!res.ok) {
       throw new Error(data.message || 'Không thể cập nhật trạng thái lịch hẹn');
     }
     showAlert(data.message || 'Cập nhật thành công', 'success');
+    await loadAppointments();
+  } catch (err) {
+    showAlert(err.message, 'error');
+  }
+}
+
+async function saveMeetingLink(appointmentId, meetingLink) {
+  hideAlert();
+  try {
+    const res = await fetch(`/api/appointments/${appointmentId}/meeting-link`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ meeting_link: meetingLink || null })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.message || 'Không thể cập nhật link phòng họp');
+    }
+    showAlert(data.message || 'Đã cập nhật link phòng họp', 'success');
     await loadAppointments();
   } catch (err) {
     showAlert(err.message, 'error');
@@ -143,7 +237,7 @@ function renderAppointmentCard(appt) {
   const typeItem = document.createElement('div');
   typeItem.className = 'expert-appt-detail';
   const typeIcon = document.createElement('i');
-  typeIcon.className = 'fa-solid fa-video';
+  typeIcon.className = appt.service_type === 'online' ? 'fa-solid fa-video' : 'fa-solid fa-building-user';
   typeItem.appendChild(typeIcon);
   typeItem.appendChild(document.createTextNode(` ${getServiceTypeLabel(appt.service_type)}`));
   body.appendChild(typeItem);
@@ -166,6 +260,62 @@ function renderAppointmentCard(appt) {
     card.appendChild(noteBox);
   }
 
+  // Khung quản lý Link phòng họp trực tuyến (dành cho lịch Online đã xác nhận)
+  if (appt.service_type === 'online' && (appt.status === 'confirmed' || (appt.status === 'completed' && appt.meeting_link))) {
+    const hasLink = typeof appt.meeting_link === 'string' && appt.meeting_link.startsWith('https://');
+    const meetBox = document.createElement('div');
+    meetBox.className = `expert-meeting-box${hasLink ? '' : ' is-missing'}`;
+
+    const info = document.createElement('div');
+    info.className = 'expert-meeting-info';
+    const mIcon = document.createElement('i');
+    mIcon.className = hasLink ? 'fa-solid fa-video' : 'fa-solid fa-link-slash';
+    mIcon.setAttribute('aria-hidden', 'true');
+    info.appendChild(mIcon);
+
+    if (hasLink) {
+      const wrapText = document.createElement('div');
+      wrapText.appendChild(document.createTextNode('Link phòng họp: '));
+      const a = document.createElement('a');
+      a.href = appt.meeting_link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'expert-meeting-link';
+      a.textContent = appt.meeting_link;
+      wrapText.appendChild(a);
+      info.appendChild(wrapText);
+    } else {
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = 'Chưa gắn link phòng họp trực tuyến. Hãy thêm link Zoom / Google Meet để khách hàng vào phòng sau khi thanh toán.';
+      info.appendChild(msgSpan);
+    }
+    meetBox.appendChild(info);
+
+    if (appt.canEditMeetingLink) {
+      const linkBtn = document.createElement('button');
+      linkBtn.type = 'button';
+      linkBtn.className = 'btn btn-outline btn-sm';
+      linkBtn.textContent = hasLink ? 'Sửa link họp' : 'Gắn link Zoom / Meet';
+      linkBtn.addEventListener('click', () => {
+        showConfirmModal({
+          title: hasLink ? 'Cập nhật link phòng họp' : 'Gắn link phòng họp trực tuyến',
+          message: `Link này sẽ tự động mở khóa cho khách hàng ${appt.customer_name} ngay sau khi thanh toán thành công.`,
+          confirmText: 'Lưu link phòng họp',
+          confirmClass: 'btn-primary',
+          meetingLinkField: {
+            label: 'Đường dẫn phòng họp (https://...)',
+            initialValue: appt.meeting_link || '',
+            hint: 'Ví dụ: https://meet.google.com/abc-defg-hij hoặc https://us05web.zoom.us/j/...'
+          },
+          onConfirm: (linkVal) => saveMeetingLink(appt.id, linkVal)
+        });
+      });
+      meetBox.appendChild(linkBtn);
+    }
+
+    card.appendChild(meetBox);
+  }
+
   // Actions
   const actions = document.createElement('div');
   actions.className = 'expert-appt-actions';
@@ -176,12 +326,20 @@ function renderAppointmentCard(appt) {
     confirmBtn.className = 'btn btn-primary';
     confirmBtn.textContent = 'Xác nhận lịch';
     confirmBtn.addEventListener('click', () => {
+      const isOnline = appt.service_type === 'online';
       showConfirmModal({
         title: 'Xác nhận lịch hẹn',
-        message: `Bạn có chắc chắn muốn xác nhận tiếp nhận ca tham vấn với khách hàng ${appt.customer_name}?`,
-        confirmText: 'Xác nhận',
+        message: isOnline
+          ? `Xác nhận tiếp nhận ca tham vấn trực tuyến với khách hàng ${appt.customer_name}. Bạn có thể dán sẵn link Google Meet / Zoom bên dưới (hoặc bổ sung sau).`
+          : `Bạn có chắc chắn muốn xác nhận tiếp nhận ca tham vấn với khách hàng ${appt.customer_name}?`,
+        confirmText: 'Xác nhận lịch',
         confirmClass: 'btn-primary',
-        onConfirm: () => updateStatus(appt.id, 'confirmed')
+        meetingLinkField: isOnline ? {
+          label: 'Link phòng họp trực tuyến (tùy chọn)',
+          initialValue: '',
+          hint: 'Khách hàng chỉ nhìn thấy link này sau khi hoàn tất thanh toán phí tham vấn.'
+        } : null,
+        onConfirm: (linkVal) => updateStatus(appt.id, 'confirmed', linkVal)
       });
     });
     actions.appendChild(confirmBtn);

@@ -70,6 +70,14 @@ export async function renderHomeExperts() {
 
       const footer = document.createElement('div');
       footer.className = 'expert-card-footer';
+      footer.style.display = 'flex';
+      footer.style.gap = '10px';
+      footer.style.flexWrap = 'wrap';
+
+      const detailLink = document.createElement('a');
+      detailLink.href = `/expert-detail.html?id=${exp.id}`;
+      detailLink.className = 'btn btn-outline btn-sm';
+      detailLink.textContent = 'Xem chi tiết';
 
       const bookingBtn = document.createElement('button');
       bookingBtn.type = 'button';
@@ -79,6 +87,7 @@ export async function renderHomeExperts() {
       bookingBtn.setAttribute('data-expert', exp.full_name || '');
       bookingBtn.innerHTML = '<i class="fa-regular fa-calendar-check"></i> Đặt lịch hẹn';
 
+      footer.appendChild(detailLink);
       footer.appendChild(bookingBtn);
 
       infoWrap.appendChild(roleBadge);

@@ -66,10 +66,56 @@ function getRoleMenuItems(role) {
   return [];
 }
 
+function syncRolePrimaryAction(currentUser) {
+  const headerActions = document.querySelector('.header-actions');
+  const bookingBtn = headerActions?.querySelector('[data-open-modal="bookingModal"]');
+  const existingRoleCta = headerActions?.querySelector('.header-role-cta');
+  const floatingBookBtn = document.querySelector('.btn-float-book');
+
+  if (existingRoleCta) {
+    existingRoleCta.remove();
+  }
+
+  const isStaff = currentUser && (currentUser.role === 'expert' || currentUser.role === 'admin');
+
+  if (floatingBookBtn) {
+    floatingBookBtn.style.display = isStaff ? 'none' : '';
+  }
+
+  if (!bookingBtn) return;
+
+  if (isStaff) {
+    bookingBtn.style.display = 'none';
+    const roleCta = document.createElement('a');
+    roleCta.className = 'btn btn-primary header-role-cta';
+    const icon = document.createElement('i');
+    icon.setAttribute('aria-hidden', 'true');
+
+    if (currentUser.role === 'expert') {
+      roleCta.href = currentUser.approval_status && currentUser.approval_status !== 'approved'
+        ? '/expert/profile.html'
+        : '/expert/appointments.html';
+      icon.className = 'fa-solid fa-calendar-check';
+      roleCta.appendChild(icon);
+      roleCta.appendChild(document.createTextNode(' Quản lý lịch hẹn'));
+    } else {
+      roleCta.href = '/admin/dashboard.html';
+      icon.className = 'fa-solid fa-chart-line';
+      roleCta.appendChild(icon);
+      roleCta.appendChild(document.createTextNode(' Bảng quản trị'));
+    }
+
+    bookingBtn.insertAdjacentElement('afterend', roleCta);
+  } else {
+    bookingBtn.style.display = '';
+  }
+}
+
 export function updateHeaderAuthUI() {
   const desktopSlot = document.getElementById('headerAuthSlot');
   const mobileSlot = document.getElementById('mobileAuthSlot');
   const currentUser = getCurrentUser();
+  syncRolePrimaryAction(currentUser);
 
   if (currentUser) {
     if (desktopSlot) {

@@ -69,6 +69,39 @@ function syncActiveNavItem() {
   });
 }
 
+async function syncPublicSettings() {
+  const targets = document.querySelectorAll('[data-setting="contact_email"]');
+  if (!targets.length) return;
+
+  try {
+    let settings = null;
+    const cached = sessionStorage.getItem('share_public_settings');
+    if (cached) {
+      settings = JSON.parse(cached);
+    } else {
+      const resp = await fetch('/api/settings/public');
+      if (resp.ok) {
+        const data = await resp.json();
+        settings = data?.settings || null;
+        if (settings) {
+          sessionStorage.setItem('share_public_settings', JSON.stringify(settings));
+        }
+      }
+    }
+
+    if (settings && settings.contact_email) {
+      targets.forEach(el => {
+        el.textContent = settings.contact_email;
+        if (el.tagName === 'A') {
+          el.setAttribute('href', `mailto:${settings.contact_email}`);
+        }
+      });
+    }
+  } catch {
+    // Giữ nguyên dữ liệu tĩnh nếu không gọi được API
+  }
+}
+
 export async function loadComponents() {
   const placeholders = document.querySelectorAll('[data-component]');
   
@@ -91,5 +124,6 @@ export async function loadComponents() {
   await Promise.all(loadPromises);
   syncActiveNavItem();
   initDeferredFooterMedia();
+  syncPublicSettings();
   syncInitialScrollPosition();
 }

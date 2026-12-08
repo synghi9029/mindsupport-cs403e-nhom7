@@ -78,6 +78,7 @@ async function handleSaveSettings(e) {
     await apiPatch('/api/admin/settings/site_name', { setting_value: name });
     await apiPatch('/api/admin/settings/site_description', { setting_value: desc });
 
+    sessionStorage.removeItem('share_public_settings');
     showAlert('Đã lưu toàn bộ cấu hình hệ thống thành công! (Mức phí mới chỉ áp dụng cho các giao dịch mới)');
   } catch (err) {
     showAlert(err.message || 'Lỗi lưu cấu hình', 'alert-error');

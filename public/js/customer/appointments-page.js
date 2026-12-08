@@ -54,6 +54,144 @@ async function loadAppointments() {
   }
 }
 
+function isSafeHttpsUrl(url) {
+  return typeof url === 'string' && url.startsWith('https://');
+}
+
+function buildAppointmentGuideBox(appt, isPaid) {
+  if (appt.status === 'completed' || appt.status === 'cancelled') {
+    return null;
+  }
+
+  const box = document.createElement('div');
+  box.className = 'appt-guide-box';
+
+  const row = document.createElement('div');
+  row.className = 'appt-guide-row';
+  const icon = document.createElement('i');
+  icon.setAttribute('aria-hidden', 'true');
+  const textWrap = document.createElement('div');
+
+  if (appt.status === 'pending') {
+    box.classList.add('is-pending');
+    icon.className = 'fa-regular fa-clock';
+    const title = document.createElement('strong');
+    title.textContent = 'Bước tiếp theo: Chờ chuyên gia xác nhận';
+    const sub = document.createElement('div');
+    sub.className = 'appt-guide-sub';
+    sub.textContent = appt.service_type === 'online'
+      ? 'Sau khi chuyên gia xác nhận lịch, nút thanh toán và link phòng họp trực tuyến sẽ hiển thị ngay tại đây.'
+      : 'Sau khi chuyên gia xác nhận lịch, bạn có thể hoàn tất thanh toán để giữ lịch hẹn tại văn phòng.';
+    textWrap.appendChild(title);
+    textWrap.appendChild(sub);
+    row.appendChild(icon);
+    row.appendChild(textWrap);
+    box.appendChild(row);
+    return box;
+  }
+
+  if (appt.status === 'confirmed' && !isPaid) {
+    icon.className = 'fa-solid fa-credit-card';
+    const title = document.createElement('strong');
+    title.textContent = 'Lịch hẹn đã được chuyên gia xác nhận';
+    const sub = document.createElement('div');
+    sub.className = 'appt-guide-sub';
+    if (appt.service_type === 'online') {
+      sub.textContent = appt.hasMeetingLink
+        ? 'Chuyên gia đã tạo sẵn phòng họp trực tuyến. Vui lòng thanh toán phí tham vấn để giữ lịch và mở khóa nút vào phòng.'
+        : 'Vui lòng hoàn tất thanh toán phí tham vấn để giữ lịch và nhận link phòng họp trực tuyến trước giờ hẹn.';
+    } else {
+      sub.textContent = 'Địa điểm: Văn phòng SHARE – Số 9, ngõ 69 Nguyễn Hy Quang, Đống Đa, Hà Nội. Vui lòng thanh toán để giữ lịch.';
+    }
+    textWrap.appendChild(title);
+    textWrap.appendChild(sub);
+    row.appendChild(icon);
+    row.appendChild(textWrap);
+    box.appendChild(row);
+    return box;
+  }
+
+  if (appt.status === 'confirmed' && isPaid) {
+    box.classList.add('is-ready');
+    if (appt.service_type === 'online') {
+      icon.className = 'fa-solid fa-video';
+      const title = document.createElement('strong');
+      const sub = document.createElement('div');
+      sub.className = 'appt-guide-sub';
+
+      if (isSafeHttpsUrl(appt.meeting_link)) {
+        title.textContent = 'Phòng tham vấn trực tuyến đã sẵn sàng';
+        sub.textContent = 'Vui lòng nhấn nút bên dưới trước giờ hẹn 5 phút và đảm bảo kết nối mạng, micro hoạt động ổn định.';
+        textWrap.appendChild(title);
+        textWrap.appendChild(sub);
+        row.appendChild(icon);
+        row.appendChild(textWrap);
+        box.appendChild(row);
+
+        const meetActions = document.createElement('div');
+        meetActions.className = 'appt-meeting-actions';
+
+        const joinLink = document.createElement('a');
+        joinLink.href = appt.meeting_link;
+        joinLink.target = '_blank';
+        joinLink.rel = 'noopener noreferrer';
+        joinLink.className = 'btn btn-primary btn-sm';
+        const joinIcon = document.createElement('i');
+        joinIcon.className = 'fa-solid fa-arrow-up-right-from-square';
+        joinIcon.setAttribute('aria-hidden', 'true');
+        joinLink.appendChild(joinIcon);
+        joinLink.appendChild(document.createTextNode(' Vào phòng họp trực tuyến'));
+        meetActions.appendChild(joinLink);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-outline btn-sm';
+        const copyIcon = document.createElement('i');
+        copyIcon.className = 'fa-regular fa-copy';
+        copyIcon.setAttribute('aria-hidden', 'true');
+        copyBtn.appendChild(copyIcon);
+        copyBtn.appendChild(document.createTextNode(' Sao chép link'));
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(appt.meeting_link);
+            showToast('Đã sao chép link phòng họp!', 'success');
+          } catch {
+            showToast('Link phòng họp: ' + appt.meeting_link, 'info');
+          }
+        });
+        meetActions.appendChild(copyBtn);
+
+        box.appendChild(meetActions);
+      } else {
+        title.textContent = 'Đã hoàn tất thanh toán – Chờ link phòng họp';
+        sub.textContent = 'Chuyên gia đang chuẩn bị link phòng họp Zoom / Google Meet và sẽ cập nhật tại đây (hoặc liên hệ qua số điện thoại bạn đã đăng ký) trước giờ hẹn.';
+        textWrap.appendChild(title);
+        textWrap.appendChild(sub);
+        row.appendChild(icon);
+        row.appendChild(textWrap);
+        box.appendChild(row);
+      }
+      return box;
+    }
+
+    // Offline + confirmed + paid
+    icon.className = 'fa-solid fa-location-dot';
+    const title = document.createElement('strong');
+    title.textContent = 'Thông tin tham vấn trực tiếp';
+    const sub = document.createElement('div');
+    sub.className = 'appt-guide-sub';
+    sub.textContent = 'Văn phòng Trung tâm SHARE – Số 9, ngõ 69 Nguyễn Hy Quang, Ô Chợ Dừa, Đống Đa, Hà Nội. Vui lòng có mặt trước giờ hẹn 10 phút.';
+    textWrap.appendChild(title);
+    textWrap.appendChild(sub);
+    row.appendChild(icon);
+    row.appendChild(textWrap);
+    box.appendChild(row);
+    return box;
+  }
+
+  return null;
+}
+
 function getStatusBadgeData(status) {
   const map = {
     pending: { label: 'Chờ xác nhận', class: 'pending', icon: 'fa-regular fa-clock' },
@@ -189,6 +327,12 @@ function renderAppointmentsList(list) {
       noteBox.appendChild(Object.assign(document.createElement('strong'), { textContent: 'Ghi chú: ' }));
       noteBox.appendChild(document.createTextNode(appt.note));
       card.appendChild(noteBox);
+    }
+
+    // Hộp hướng dẫn bước tiếp theo & Phòng họp trực tuyến / Địa chỉ văn phòng
+    const guideBox = buildAppointmentGuideBox(appt, isPaid);
+    if (guideBox) {
+      card.appendChild(guideBox);
     }
 
     // Khung đánh giá đã có

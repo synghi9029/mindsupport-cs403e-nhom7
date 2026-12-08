@@ -137,29 +137,31 @@ function renderPostDetail(post, container) {
 
   wrap.appendChild(body);
 
-  // Call-to-action Banner
-  const cta = document.createElement('div');
-  cta.className = 'post-detail-cta';
+  // Call-to-action Banner: chỉ hiển thị đặt lịch tư vấn với bài Chuyên đề tâm lý
+  if (post.category !== 'activity') {
+    const cta = document.createElement('div');
+    cta.className = 'post-detail-cta';
 
-  const ctaTitle = document.createElement('h3');
-  ctaTitle.style.color = '#15803d';
-  ctaTitle.style.marginBottom = '8px';
-  ctaTitle.textContent = 'Bạn cần người lắng nghe và chia sẻ?';
-  cta.appendChild(ctaTitle);
+    const ctaTitle = document.createElement('h3');
+    ctaTitle.style.color = '#15803d';
+    ctaTitle.style.marginBottom = '8px';
+    ctaTitle.textContent = 'Bạn cần người lắng nghe và chia sẻ?';
+    cta.appendChild(ctaTitle);
 
-  const ctaDesc = document.createElement('p');
-  ctaDesc.style.color = '#374151';
-  ctaDesc.style.marginBottom = '16px';
-  ctaDesc.textContent = 'Đội ngũ chuyên gia tâm lý tại Trung tâm SHARE luôn sẵn sàng đồng hành cùng bạn trên hành trình chăm sóc sức khỏe tinh thần.';
-  cta.appendChild(ctaDesc);
+    const ctaDesc = document.createElement('p');
+    ctaDesc.style.color = '#374151';
+    ctaDesc.style.marginBottom = '16px';
+    ctaDesc.textContent = 'Đội ngũ chuyên gia tâm lý tại Trung tâm SHARE luôn sẵn sàng đồng hành cùng bạn trên hành trình chăm sóc sức khỏe tinh thần.';
+    cta.appendChild(ctaDesc);
 
-  const bookBtn = document.createElement('a');
-  bookBtn.href = '/booking.html';
-  bookBtn.className = 'btn btn-primary';
-  bookBtn.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Đặt lịch tư vấn';
-  cta.appendChild(bookBtn);
+    const bookBtn = document.createElement('a');
+    bookBtn.href = '/booking.html';
+    bookBtn.className = 'btn btn-primary';
+    bookBtn.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Đặt lịch tư vấn';
+    cta.appendChild(bookBtn);
 
-  wrap.appendChild(cta);
+    wrap.appendChild(cta);
+  }
 
   container.appendChild(wrap);
 }

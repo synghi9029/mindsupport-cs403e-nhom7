@@ -121,6 +121,7 @@ CREATE TABLE `appointments` (
     `expert_user_id` INT NOT NULL,
     `slot_id` INT NOT NULL,
     `service_type` ENUM('offline', 'online') NOT NULL DEFAULT 'online',
+    `meeting_link` VARCHAR(500) NULL,
     `note` TEXT NULL,
     `status` ENUM(
         'pending',

@@ -14,7 +14,8 @@ router.post('/', authenticate, authorize('customer'), customerApptController.cre
 router.get('/my', authenticate, authorize('customer'), customerApptController.getMyAppointments);
 router.patch('/:id/cancel', authenticate, authorize('customer'), customerApptController.cancelAppointment);
 
-// 2. Phân hệ Chuyên gia (Expert): Chuyển trạng thái confirmed, completed, cancelled
+// 2. Phân hệ Chuyên gia (Expert): Chuyển trạng thái & cập nhật link phòng họp online
 router.patch('/:id/status', authenticate, authorize('expert'), expertApptController.updateAppointmentStatus);
+router.patch('/:id/meeting-link', authenticate, authorize('expert'), expertApptController.updateMeetingLink);
 
 module.exports = router;

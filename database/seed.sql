@@ -257,19 +257,19 @@ VALUES
 -- =============================================================================
 -- 6. SEED APPOINTMENTS (Đủ 4 trạng thái: completed, confirmed, pending, cancelled)
 -- =============================================================================
-INSERT INTO `appointments` (`id`, `customer_user_id`, `expert_user_id`, `slot_id`, `service_type`, `note`, `status`, `created_at`)
+INSERT INTO `appointments` (`id`, `customer_user_id`, `expert_user_id`, `slot_id`, `service_type`, `meeting_link`, `note`, `status`, `created_at`)
 VALUES
-  (1, 2, 4, 1, 'offline', 'Khủng hoảng tâm lý gia đình và áp lực trong giao tiếp với người thân.', 'completed', DATE_SUB(NOW(), INTERVAL 38 DAY)),
-  (2, 2, 3, 2, 'online', 'Căng thẳng lo âu kéo dài, khó ngủ và mất tập trung trong công việc.', 'completed', DATE_SUB(NOW(), INTERVAL 23 DAY)),
-  (3, 2, 4, 3, 'offline', 'Tái khám định kỳ sau đợt tham vấn tâm lý đợt 1.', 'confirmed', DATE_SUB(NOW(), INTERVAL 2 DAY)),
-  (4, 2, 5, 4, 'online', 'Tư vấn phương pháp đồng hành cùng con tuổi dậy thì.', 'pending', DATE_SUB(NOW(), INTERVAL 1 DAY)),
-  (5, 2, 6, 5, 'online', 'Lịch hẹn phụ huynh bận việc đột xuất xin hủy trước 2 ngày.', 'cancelled', DATE_SUB(NOW(), INTERVAL 3 DAY)),
-  (6, 2, 4, 6, 'online', 'Tham vấn giải tỏa căng thẳng sau giai đoạn khủng hoảng.', 'completed', DATE_SUB(NOW(), INTERVAL 18 DAY)),
-  (7, 2, 3, 7, 'online', 'Tham vấn trị liệu ám ảnh sợ xã hội và tái hòa nhập.', 'completed', DATE_SUB(NOW(), INTERVAL 53 DAY)),
-  (8, 2, 3, 8, 'offline', 'Khủng hoảng tâm lý sau mất mát người thân.', 'completed', DATE_SUB(NOW(), INTERVAL 83 DAY)),
-  (9, 2, 4, 9, 'offline', 'Tư vấn giao tiếp và giải tỏa xung đột vợ chồng.', 'completed', DATE_SUB(NOW(), INTERVAL 68 DAY)),
-  (10, 2, 4, 26, 'online', 'Tham vấn giải tỏa lo âu trong môi trường làm việc mới.', 'pending', DATE_SUB(NOW(), INTERVAL 2 HOUR)),
-  (11, 2, 3, 16, 'online', 'Tham vấn phục hồi năng lượng tinh thần.', 'confirmed', DATE_SUB(NOW(), INTERVAL 1 DAY));
+  (1, 2, 4, 1, 'offline', NULL, 'Khủng hoảng tâm lý gia đình và áp lực trong giao tiếp với người thân.', 'completed', DATE_SUB(NOW(), INTERVAL 38 DAY)),
+  (2, 2, 3, 2, 'online', NULL, 'Căng thẳng lo âu kéo dài, khó ngủ và mất tập trung trong công việc.', 'completed', DATE_SUB(NOW(), INTERVAL 23 DAY)),
+  (3, 2, 4, 3, 'offline', NULL, 'Tái khám định kỳ sau đợt tham vấn tâm lý đợt 1.', 'confirmed', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+  (4, 2, 5, 4, 'online', NULL, 'Tư vấn phương pháp đồng hành cùng con tuổi dậy thì.', 'pending', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+  (5, 2, 6, 5, 'online', NULL, 'Lịch hẹn phụ huynh bận việc đột xuất xin hủy trước 2 ngày.', 'cancelled', DATE_SUB(NOW(), INTERVAL 3 DAY)),
+  (6, 2, 4, 6, 'online', NULL, 'Tham vấn giải tỏa căng thẳng sau giai đoạn khủng hoảng.', 'completed', DATE_SUB(NOW(), INTERVAL 18 DAY)),
+  (7, 2, 3, 7, 'online', NULL, 'Tham vấn trị liệu ám ảnh sợ xã hội và tái hòa nhập.', 'completed', DATE_SUB(NOW(), INTERVAL 53 DAY)),
+  (8, 2, 3, 8, 'offline', NULL, 'Khủng hoảng tâm lý sau mất mát người thân.', 'completed', DATE_SUB(NOW(), INTERVAL 83 DAY)),
+  (9, 2, 4, 9, 'offline', NULL, 'Tư vấn giao tiếp và giải tỏa xung đột vợ chồng.', 'completed', DATE_SUB(NOW(), INTERVAL 68 DAY)),
+  (10, 2, 4, 26, 'online', NULL, 'Tham vấn giải tỏa lo âu trong môi trường làm việc mới.', 'pending', DATE_SUB(NOW(), INTERVAL 2 HOUR)),
+  (11, 2, 3, 16, 'online', 'https://meet.google.com/shr-taml-011', 'Tham vấn phục hồi năng lượng tinh thần.', 'confirmed', DATE_SUB(NOW(), INTERVAL 1 DAY));
 
 -- =============================================================================
 -- 7. SEED PAYMENTS (Thanh toán đã paid trải dài trên các tháng)

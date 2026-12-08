@@ -121,10 +121,24 @@ function renderUpcomingList(appointments) {
     info.appendChild(timeEl);
     item.appendChild(info);
 
+    const rightWrap = document.createElement('div');
+    rightWrap.style.display = 'flex';
+    rightWrap.style.alignItems = 'center';
+    rightWrap.style.gap = '10px';
+    rightWrap.style.flexShrink = '0';
+
     const badge = document.createElement('span');
     badge.className = `badge-status ${a.status}`;
     badge.textContent = a.status === 'confirmed' ? 'Đã xác nhận' : 'Chờ xác nhận';
-    item.appendChild(badge);
+    rightWrap.appendChild(badge);
+
+    const manageLink = document.createElement('a');
+    manageLink.href = '/expert/appointments.html';
+    manageLink.className = 'btn btn-outline btn-xs';
+    manageLink.textContent = 'Quản lý →';
+    rightWrap.appendChild(manageLink);
+
+    item.appendChild(rightWrap);
 
     container.appendChild(item);
   });

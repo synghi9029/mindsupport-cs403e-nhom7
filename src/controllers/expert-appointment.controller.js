@@ -19,7 +19,7 @@ const updateAppointmentStatus = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: 'Mã lịch hẹn không hợp lệ' });
   }
 
-  const { status } = req.body;
+  const { status, meeting_link } = req.body;
   if (!status) {
     return res.status(400).json({ message: 'Trạng thái mới không được để trống' });
   }
@@ -29,6 +29,24 @@ const updateAppointmentStatus = asyncHandler(async (req, res) => {
     appointmentId,
     expertUserId: req.user.id,
     newStatus: String(status).trim(),
+    meetingLink: meeting_link,
+    ipAddress
+  });
+
+  res.json(result);
+});
+
+const updateMeetingLink = asyncHandler(async (req, res) => {
+  const appointmentId = parseInt(req.params.id, 10);
+  if (isNaN(appointmentId) || appointmentId <= 0) {
+    return res.status(400).json({ message: 'Mã lịch hẹn không hợp lệ' });
+  }
+
+  const ipAddress = req.ip || req.connection.remoteAddress || '';
+  const result = await appointmentService.updateMeetingLink({
+    appointmentId,
+    expertUserId: req.user.id,
+    meetingLink: req.body?.meeting_link,
     ipAddress
   });
 
@@ -37,5 +55,6 @@ const updateAppointmentStatus = asyncHandler(async (req, res) => {
 
 module.exports = {
   getExpertAppointments,
-  updateAppointmentStatus
+  updateAppointmentStatus,
+  updateMeetingLink
 };

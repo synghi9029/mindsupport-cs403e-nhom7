@@ -18,6 +18,7 @@ const profileRoutes = require('./routes/profile.routes');
 const contactRoutes = require('./routes/contact.routes');
 const availabilityRoutes = require('./routes/expert-slot.routes');
 const expertDashboardRoutes = require('./routes/expert-dashboard.routes');
+const settingsRoutes = require('./routes/settings.routes');
 const errorHandler = require('./middlewares/errorHandler');
 
 // 1. Kiểm tra điều kiện tiên quyết: JWT_SECRET tối thiểu 32 ký tự
@@ -59,6 +60,7 @@ app.use('/api/profile', profileRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/availability', availabilityRoutes);
 app.use('/api/expert', expertDashboardRoutes);
+app.use('/api/settings', settingsRoutes);
 
 // 5. Middleware 404 dành riêng cho các route /api/* không tồn tại
 app.all('/api/*', (req, res) => {

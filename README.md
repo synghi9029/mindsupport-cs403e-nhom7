@@ -91,9 +91,9 @@ Cơ sở dữ liệu `tamly` được thiết kế chuẩn hóa quan hệ (3NF) 
 
 ---
 
-## 5. Danh Sách Chi Tiết 52 API Endpoints Thực Tế
+## 5. Danh Sách Chi Tiết 54 API Endpoints Thực Tế
 
-Toàn bộ 52 API endpoints được định nghĩa trong các tệp router tại thư mục `src/routes/` và nạp vào máy chủ tại `src/server.js`:
+Toàn bộ 54 API endpoints được định nghĩa trong các tệp router tại thư mục `src/routes/` và nạp vào máy chủ tại `src/server.js`:
 
 ### 5.1. Nhóm Xác thực & Phiên làm việc (`/api/auth`)
 *Định nghĩa tại `src/routes/auth.routes.js`*
@@ -125,7 +125,8 @@ Toàn bộ 52 API endpoints được định nghĩa trong các tệp router tạ
 - `POST /api/appointments`: Đặt lịch hẹn mới (thân chủ `customer`), kiểm tra tính khả dụng của slot, chống đặt trùng, chuyển slot sang `booked`.
 - `GET /api/appointments/my`: Xem toàn bộ lịch sử hẹn của thân chủ đang đăng nhập kèm trạng thái thanh toán và liên kết đánh giá.
 - `PATCH /api/appointments/:id/cancel`: Hủy lịch hẹn từ phía thân chủ, tự động hoàn trả slot trống nếu thỏa điều kiện thời gian.
-- `PATCH /api/appointments/:id/status`: Chuyên gia cập nhật tiến trình lịch hẹn (`confirmed`, `completed`, `cancelled`).
+- `PATCH /api/appointments/:id/status`: Chuyên gia cập nhật tiến trình lịch hẹn (`confirmed` kèm tùy chọn `meeting_link`, `completed`, `cancelled`).
+- `PATCH /api/appointments/:id/meeting-link`: Chuyên gia gắn hoặc cập nhật link phòng họp trực tuyến (`https://...`) cho lịch hẹn `online` đã `confirmed`.
 
 ### 5.5. Nhóm Thanh Toán Giả Lập Sandbox (`/api/payments`)
 *Định nghĩa tại `src/routes/payment.routes.js`*
@@ -150,6 +151,7 @@ Toàn bộ 52 API endpoints được định nghĩa trong các tệp router tạ
 ### 5.8. Nhóm Tin Nhắn Liên Hệ (`/api/contact`)
 *Định nghĩa tại `src/routes/contact.routes.js`*
 - `POST /api/contact`: Gửi biểu mẫu thông tin liên hệ / góp ý từ khách vãng lai (áp dụng giới hạn tần suất 5 lượt gửi/giờ/địa chỉ IP).
+- `GET /api/settings/public`: Lấy cấu hình hiển thị công khai (`site_name`, `contact_email`, `hotline`, `address`, `site_description`) để đồng bộ ra giao diện chung (không trả phí nền tảng nội bộ).
 
 ### 5.9. Nhóm Đăng Ký Khung Giờ Làm Việc Chuyên Gia (`/api/availability`)
 *Định nghĩa tại `src/routes/expert-slot.routes.js`*

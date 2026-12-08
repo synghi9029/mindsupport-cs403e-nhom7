@@ -4,7 +4,7 @@
  */
 import { initCommonPage } from '../pages-init.js';
 import { getCurrentUser } from '../auth.js';
-import { apiGet, apiPatch, apiDelete } from '../api.js';
+import { apiGet, apiPost, apiPatch, apiDelete } from '../api.js';
 import { assetUrl, attachImageFallback } from '../asset-url.js';
 import { showToast } from '../toast.js';
 import { showAlert } from '../alert-banner.js';
@@ -38,8 +38,13 @@ async function loadReviews() {
   if (!container) return;
 
   try {
-    const data = await apiGet('/api/reviews/my');
-    renderReviewsList(data.reviews || []);
+    const [reviewsData, apptsData] = await Promise.all([
+      apiGet('/api/reviews/my'),
+      apiGet('/api/appointments/my').catch(() => ({ appointments: [] }))
+    ]);
+    const pendingToReview = (apptsData.appointments || []).filter(a => a.canReview);
+    renderPendingReviews(pendingToReview);
+    renderReviewsList(reviewsData.reviews || []);
   } catch (err) {
     container.innerHTML = '';
     const errBox = document.createElement('div');
@@ -51,6 +56,74 @@ async function loadReviews() {
     container.appendChild(errBox);
     showToast(err.message, 'error');
   }
+}
+
+function renderPendingReviews(list) {
+  const section = document.getElementById('pendingReviewsSection');
+  const container = document.getElementById('pendingReviewsContainer');
+  if (!section || !container) return;
+
+  container.innerHTML = '';
+  if (!list || list.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+
+  section.style.display = 'block';
+  list.forEach(appt => {
+    const card = document.createElement('div');
+    card.className = 'appointment-card';
+
+    const header = document.createElement('div');
+    header.className = 'appt-header';
+
+    const expertInfo = document.createElement('div');
+    expertInfo.className = 'appt-expert-info';
+
+    const avatarWrap = document.createElement('div');
+    avatarWrap.className = 'appt-expert-avatar';
+    if (appt.expert && appt.expert.avatar_url) {
+      const img = document.createElement('img');
+      img.src = assetUrl(appt.expert.avatar_url);
+      img.alt = appt.expert.name || 'Chuyên gia';
+      attachImageFallback(img, appt.expert.name, 'appt-expert-avatar-fallback');
+      avatarWrap.appendChild(img);
+    } else {
+      const initial = (appt.expert?.name ? appt.expert.name.trim().charAt(0) : 'E').toUpperCase();
+      avatarWrap.textContent = initial;
+    }
+    expertInfo.appendChild(avatarWrap);
+
+    const textWrap = document.createElement('div');
+    const nameEl = document.createElement('h3');
+    nameEl.className = 'appt-expert-name';
+    nameEl.textContent = appt.expert?.name || 'Chuyên gia SHARE';
+    textWrap.appendChild(nameEl);
+
+    const timeTag = document.createElement('span');
+    timeTag.className = 'appt-service-tag';
+    timeTag.textContent = `Buổi tham vấn ngày ${formatDate(appt.start_at)} • Đã hoàn thành`;
+    textWrap.appendChild(timeTag);
+
+    expertInfo.appendChild(textWrap);
+    header.appendChild(expertInfo);
+
+    const reviewBtn = document.createElement('button');
+    reviewBtn.type = 'button';
+    reviewBtn.className = 'btn btn-primary btn-sm';
+    reviewBtn.style.background = '#f59e0b';
+    reviewBtn.style.borderColor = '#f59e0b';
+    const starIcon = document.createElement('i');
+    starIcon.className = 'fa-solid fa-star';
+    starIcon.setAttribute('aria-hidden', 'true');
+    reviewBtn.appendChild(starIcon);
+    reviewBtn.appendChild(document.createTextNode(' Viết đánh giá ngay'));
+    reviewBtn.addEventListener('click', () => openCreateModal(appt));
+    header.appendChild(reviewBtn);
+
+    card.appendChild(header);
+    container.appendChild(card);
+  });
 }
 
 function formatDate(dateStr) {
@@ -193,15 +266,41 @@ function setStarRating(val) {
   });
 }
 
-function openEditModal(review) {
+function openCreateModal(appt) {
   const modal = document.getElementById('reviewModal');
+  const titleEl = document.getElementById('reviewModalTitle');
+  const descEl = document.getElementById('reviewModalDesc');
   const editInput = document.getElementById('reviewEditId');
+  const apptInput = document.getElementById('reviewAppointmentId');
   const commentInput = document.getElementById('reviewComment');
   const countEl = document.getElementById('reviewCharCount');
 
-  editInput.value = review.id;
-  commentInput.value = review.comment || '';
-  countEl.textContent = `${commentInput.value.length} / 1000`;
+  if (titleEl) titleEl.textContent = `Đánh giá ${appt.expert?.name || 'chuyên gia'}`;
+  if (descEl) descEl.textContent = 'Chia sẻ trải nghiệm thực tế của bạn về buổi tham vấn để hỗ trợ cộng đồng.';
+  if (editInput) editInput.value = '';
+  if (apptInput) apptInput.value = String(appt.id);
+  if (commentInput) commentInput.value = '';
+  if (countEl) countEl.textContent = '0 / 1000';
+  setStarRating(5);
+
+  if (modal) modal.style.display = 'flex';
+}
+
+function openEditModal(review) {
+  const modal = document.getElementById('reviewModal');
+  const titleEl = document.getElementById('reviewModalTitle');
+  const descEl = document.getElementById('reviewModalDesc');
+  const editInput = document.getElementById('reviewEditId');
+  const apptInput = document.getElementById('reviewAppointmentId');
+  const commentInput = document.getElementById('reviewComment');
+  const countEl = document.getElementById('reviewCharCount');
+
+  if (titleEl) titleEl.textContent = 'Chỉnh sửa đánh giá';
+  if (descEl) descEl.textContent = 'Cập nhật lại số sao hoặc nhận xét của bạn về chuyên gia.';
+  if (editInput) editInput.value = review.id;
+  if (apptInput) apptInput.value = '';
+  if (commentInput) commentInput.value = review.comment || '';
+  if (countEl) countEl.textContent = `${commentInput.value.length} / 1000`;
   setStarRating(review.rating);
 
   if (modal) modal.style.display = 'flex';
@@ -240,14 +339,20 @@ function setupModals() {
 
   document.getElementById('reviewForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const editId = document.getElementById('reviewEditId').value;
+    const editId = document.getElementById('reviewEditId')?.value;
+    const apptId = document.getElementById('reviewAppointmentId')?.value;
     const comment = commentEl?.value?.trim() || '';
     const submitBtn = document.getElementById('reviewSubmitBtn');
 
     submitBtn.disabled = true;
     try {
-      await apiPatch(`/api/reviews/${editId}`, { rating: currentRatingValue, comment });
-      showToast('Cập nhật đánh giá thành công', 'success');
+      if (editId) {
+        await apiPatch(`/api/reviews/${editId}`, { rating: currentRatingValue, comment });
+        showToast('Cập nhật đánh giá thành công', 'success');
+      } else if (apptId) {
+        await apiPost('/api/reviews', { appointment_id: Number(apptId), rating: currentRatingValue, comment });
+        showToast('Gửi đánh giá thành công!', 'success');
+      }
       closeEditModal();
       await loadReviews();
     } catch (err) {

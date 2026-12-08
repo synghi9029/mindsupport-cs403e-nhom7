@@ -31,6 +31,8 @@ function renderActivities(activities) {
     const card = document.createElement('article');
     card.className = 'activity-card';
     card.setAttribute('data-read-article', '');
+    card.setAttribute('data-post-id', String(item.id));
+    card.setAttribute('data-category', 'activity');
     card.setAttribute('data-title', item.title || '');
     card.setAttribute('data-date', formatDateVN(item.created_at));
     card.setAttribute('data-img', item.cover_image || '');
@@ -106,6 +108,8 @@ function renderTopics(topics) {
     const card = document.createElement('div');
     card.className = 'topic-item-card';
     card.setAttribute('data-read-article', '');
+    card.setAttribute('data-post-id', String(item.id));
+    card.setAttribute('data-category', 'topic');
     card.setAttribute('data-title', item.title || '');
     card.setAttribute('data-date', formatDateVN(item.created_at));
     card.setAttribute('data-img', item.cover_image || '');

@@ -99,7 +99,7 @@ async function createAppointment(customerUserId, data, ipAddress = '') {
 
 async function getMyAppointments(customerUserId) {
   const [rows] = await db.query(
-    `SELECT a.id, a.slot_id, a.service_type, a.note, a.status, a.created_at, a.updated_at,
+    `SELECT a.id, a.slot_id, a.service_type, a.meeting_link, a.note, a.status, a.created_at, a.updated_at,
             s.start_at, s.end_at, u.full_name AS expert_name, u.avatar_url AS expert_avatar,
             ep.price_per_session,
             p.id AS payment_id, p.amount AS payment_amount, p.status AS payment_status, p.paid_at AS payment_paid_at,
@@ -115,17 +115,25 @@ async function getMyAppointments(customerUserId) {
     [customerUserId]
   );
 
-  return rows.map(r => ({
-    id: r.id, slot_id: r.slot_id, service_type: r.service_type, note: r.note,
-    status: r.status, created_at: r.created_at, updated_at: r.updated_at,
-    start_at: r.start_at, end_at: r.end_at,
-    expert: { name: r.expert_name, avatar_url: r.expert_avatar, price_per_session: Number(r.price_per_session) },
-    payment: r.payment_id ? { id: r.payment_id, amount: Number(r.payment_amount), status: r.payment_status, paid_at: r.payment_paid_at } : null,
-    review: r.review_id ? { id: r.review_id, rating: r.review_rating, comment: r.review_comment, created_at: r.review_created_at } : null,
-    canCancel: (r.status === 'pending' || r.status === 'confirmed') && r.payment_status !== 'paid',
-    canPay: r.status === 'confirmed' && r.payment_status !== 'paid',
-    canReview: r.status === 'completed' && !r.review_id
-  }));
+  return rows.map(r => {
+    const isPaid = r.payment_status === 'paid';
+    const canViewMeetingLink = r.service_type === 'online' && (r.status === 'confirmed' || r.status === 'completed') && isPaid;
+
+    return {
+      id: r.id, slot_id: r.slot_id, service_type: r.service_type,
+      meeting_link: canViewMeetingLink ? (r.meeting_link || null) : null,
+      hasMeetingLink: r.service_type === 'online' && Boolean(r.meeting_link),
+      note: r.note,
+      status: r.status, created_at: r.created_at, updated_at: r.updated_at,
+      start_at: r.start_at, end_at: r.end_at,
+      expert: { name: r.expert_name, avatar_url: r.expert_avatar, price_per_session: Number(r.price_per_session) },
+      payment: r.payment_id ? { id: r.payment_id, amount: Number(r.payment_amount), status: r.payment_status, paid_at: r.payment_paid_at } : null,
+      review: r.review_id ? { id: r.review_id, rating: r.review_rating, comment: r.review_comment, created_at: r.review_created_at } : null,
+      canCancel: (r.status === 'pending' || r.status === 'confirmed') && !isPaid,
+      canPay: r.status === 'confirmed' && !isPaid,
+      canReview: r.status === 'completed' && !r.review_id
+    };
+  });
 }
 
 async function cancelAppointment(customerUserId, appointmentId, ipAddress = '') {

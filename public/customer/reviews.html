@@ -55,6 +55,14 @@
             <!-- Khung thông báo vai trò -->
             <div id="roleAlertBox" class="alert" hidden></div>
 
+            <!-- Danh sách buổi tham vấn đã hoàn thành đang chờ đánh giá -->
+            <section id="pendingReviewsSection" style="display: none; margin-bottom: 28px;">
+                <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-star" style="color: #f59e0b;"></i> Buổi tham vấn đang chờ bạn đánh giá
+                </h2>
+                <div id="pendingReviewsContainer" class="appointments-grid"></div>
+            </section>
+
             <!-- Danh sách đánh giá -->
             <div id="reviewsContainer" class="appointments-grid">
                 <div style="text-align: center; padding: 40px; color: var(--text-muted);">
@@ -65,14 +73,15 @@
         </div>
     </main>
 
-    <!-- Modal Chỉnh sửa đánh giá -->
+    <!-- Modal Viết / Chỉnh sửa đánh giá -->
     <div id="reviewModal" class="custom-modal-backdrop" style="display: none;">
         <div class="custom-modal-card">
-            <h3 class="custom-modal-title">Chỉnh sửa đánh giá</h3>
-            <p class="custom-modal-desc">Cập nhật lại số sao hoặc nhận xét của bạn về chuyên gia.</p>
+            <h3 class="custom-modal-title" id="reviewModalTitle">Chỉnh sửa đánh giá</h3>
+            <p class="custom-modal-desc" id="reviewModalDesc">Cập nhật lại số sao hoặc nhận xét của bạn về chuyên gia.</p>
             
             <form id="reviewForm">
                 <input type="hidden" id="reviewEditId">
+                <input type="hidden" id="reviewAppointmentId">
 
                 <div class="form-group" style="margin-bottom: 16px;">
                     <label class="form-label">Chất lượng tham vấn (1 - 5 sao) *</label>
