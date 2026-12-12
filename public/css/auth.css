@@ -171,7 +171,7 @@ body.dark-mode .role-btn.active {
   display: none;
 }
 
-.expert-register-fields .form-group:last-child {
+.expert-register-fields > .form-group:last-child {
   margin-bottom: 0;
 }
 
@@ -207,15 +207,8 @@ body.dark-mode .expert-register-note i {
 
 .expert-register-row {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 12px;
-}
-
-@media (max-width: 520px) {
-  .expert-register-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
+  grid-template-columns: 1fr;
+  gap: 0;
 }
 
 .auth-form textarea.form-control {

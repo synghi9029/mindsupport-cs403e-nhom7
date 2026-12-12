@@ -436,17 +436,54 @@ function closeCancelModal() {
   if (modal) modal.style.display = 'none';
 }
 
-function setStarRating(val) {
-  currentRatingValue = val;
-  const starBtns = document.querySelectorAll('#starRatingGroup .star-btn');
-  starBtns.forEach(btn => {
+const STAR_LABELS = {
+  1: '1 sao – Chưa hài lòng',
+  2: '2 sao – Tạm được',
+  3: '3 sao – Bình thường',
+  4: '4 sao – Hài lòng',
+  5: '5 sao – Rất hài lòng'
+};
+
+function updateStarLabel(val) {
+  const labelEl = document.getElementById('starRatingLabel');
+  if (labelEl) {
+    labelEl.textContent = STAR_LABELS[val] || `${val} sao`;
+  }
+}
+
+function previewStarRating(hoverVal) {
+  const group = document.getElementById('starRatingGroup');
+  if (!group) return;
+  group.classList.add('is-hovering');
+  group.querySelectorAll('.star-btn').forEach(btn => {
     const star = parseInt(btn.dataset.star, 10);
-    if (star <= val) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+    btn.classList.toggle('preview', star <= hoverVal);
   });
+  updateStarLabel(hoverVal);
+}
+
+function clearStarPreview() {
+  const group = document.getElementById('starRatingGroup');
+  if (!group) return;
+  group.classList.remove('is-hovering');
+  group.querySelectorAll('.star-btn').forEach(btn => btn.classList.remove('preview'));
+  updateStarLabel(currentRatingValue);
+}
+
+function setStarRating(val) {
+  currentRatingValue = Math.min(Math.max(parseInt(val, 10) || 5, 1), 5);
+  const group = document.getElementById('starRatingGroup');
+  if (group) {
+    group.classList.remove('is-hovering');
+    group.querySelectorAll('.star-btn').forEach(btn => {
+      const star = parseInt(btn.dataset.star, 10);
+      const isActive = star <= currentRatingValue;
+      btn.classList.toggle('active', isActive);
+      btn.classList.remove('preview');
+      btn.setAttribute('aria-pressed', star === currentRatingValue ? 'true' : 'false');
+    });
+  }
+  updateStarLabel(currentRatingValue);
 }
 
 function openReviewModal(appointmentId, existingReview) {
@@ -505,9 +542,19 @@ function setupModals() {
 
   // Review Form
   document.getElementById('reviewDismissBtn')?.addEventListener('click', closeReviewModal);
+  const starGroup = document.getElementById('starRatingGroup');
   const starBtns = document.querySelectorAll('#starRatingGroup .star-btn');
   starBtns.forEach(btn => {
-    btn.addEventListener('click', () => setStarRating(parseInt(btn.dataset.star, 10)));
+    const val = parseInt(btn.dataset.star, 10);
+    btn.addEventListener('click', () => setStarRating(val));
+    btn.addEventListener('mouseenter', () => previewStarRating(val));
+    btn.addEventListener('focus', () => previewStarRating(val));
+  });
+  starGroup?.addEventListener('mouseleave', clearStarPreview);
+  starGroup?.addEventListener('focusout', (e) => {
+    if (!starGroup.contains(e.relatedTarget)) {
+      clearStarPreview();
+    }
   });
 
   const commentEl = document.getElementById('reviewComment');

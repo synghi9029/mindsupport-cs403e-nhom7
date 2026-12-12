@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/css/header-auth.css">
     <link rel="stylesheet" href="/css/customer-base.css">
     <link rel="stylesheet" href="/css/customer-appointments.css">
+    <link rel="stylesheet" href="/css/customer-reviews.css">
 </head>
 <body>
 
@@ -90,12 +91,15 @@
 
                 <div class="form-group" style="margin-bottom: 16px;">
                     <label class="form-label">Chất lượng tham vấn (1 - 5 sao) *</label>
-                    <div class="star-rating-group" id="starRatingGroup">
-                        <button type="button" class="star-btn" data-star="1" aria-label="1 sao"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-star="2" aria-label="2 sao"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-star="3" aria-label="3 sao"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-star="4" aria-label="4 sao"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-star="5" aria-label="5 sao"><i class="fa-solid fa-star"></i></button>
+                    <div class="star-rating-row">
+                        <div class="star-rating-group" id="starRatingGroup" role="radiogroup" aria-label="Chọn số sao đánh giá">
+                            <button type="button" class="star-btn" data-star="1" aria-label="1 sao" aria-pressed="false"><i class="fa-solid fa-star" aria-hidden="true"></i></button>
+                            <button type="button" class="star-btn" data-star="2" aria-label="2 sao" aria-pressed="false"><i class="fa-solid fa-star" aria-hidden="true"></i></button>
+                            <button type="button" class="star-btn" data-star="3" aria-label="3 sao" aria-pressed="false"><i class="fa-solid fa-star" aria-hidden="true"></i></button>
+                            <button type="button" class="star-btn" data-star="4" aria-label="4 sao" aria-pressed="false"><i class="fa-solid fa-star" aria-hidden="true"></i></button>
+                            <button type="button" class="star-btn" data-star="5" aria-label="5 sao" aria-pressed="false"><i class="fa-solid fa-star" aria-hidden="true"></i></button>
+                        </div>
+                        <span class="star-rating-label" id="starRatingLabel">5 sao – Rất hài lòng</span>
                     </div>
                 </div>
 

@@ -2,37 +2,79 @@
  * customer-reviews.css - Đánh giá chuyên gia & bộ chọn sao
  */
 
+.star-rating-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
+
 .star-rating-group {
   display: inline-flex;
-  gap: 6px;
-  margin-bottom: 12px;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 0;
 }
 
 .star-btn {
+  appearance: none;
+  -webkit-appearance: none;
   background: transparent;
   border: none;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   color: #cbd5e1;
   cursor: pointer;
-  min-width: 40px;
-  min-height: 40px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 0;
   line-height: 1;
-  transition: color 0.15s ease, transform 0.15s ease;
+  transition: color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
 }
 
-.star-btn:hover,
-.star-btn.active {
+body.dark-mode .star-btn {
+  color: #475569;
+}
+
+.star-rating-group:not(.is-hovering) .star-btn.active,
+.star-rating-group.is-hovering .star-btn.preview {
   color: #f59e0b;
-  transform: scale(1.15);
+}
+
+.star-btn:hover {
+  background: rgba(245, 158, 11, 0.12);
+  transform: scale(1.12);
+}
+
+.star-btn:active {
+  transform: scale(0.98);
 }
 
 .star-btn:focus-visible {
   outline: 2px solid var(--primary-500);
-  border-radius: 4px;
+  outline-offset: 2px;
+}
+
+.star-rating-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+body.dark-mode .star-rating-label {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.18);
 }
 
 .appt-review-box {
@@ -55,6 +97,9 @@
 .appt-review-stars {
   color: #f59e0b;
   font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 
 .appt-review-comment {
